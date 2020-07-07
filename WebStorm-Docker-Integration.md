@@ -12,7 +12,7 @@ When you're ready to debug, you can select this new run configuration from the d
 
 The previous method is preferred, but it might not work all the time. In this case, there is an alternative, but it is more work. You can set up a separate Node.js run configuration with a remote interpreter in the Docker container. This method could result in inconsistencies with what you see in the Docker Compose config due to how the file system works.
 
-The program will execute within the Docker container, however it will essentially use the file system of the host machine. As a result, you will need to make sure your `node_modules` folder is populated. If your host machine is a different OS/arch than the Docker container (e.g. Windows), you may need to boot up the container normally and copy the `node_modules` folder to the host first. Once you've copied the `node_modules` folder, if you want nodemon to auto-restart the program on file changes, you will need to add this line to the Node parameters of the run configuration: `./node_modules/.bin/nodemon -L --inspect=0.0.0.0:5858`. 
+The program will execute within the Docker container, however it will essentially use the file system of the host machine. As a result, you will need to make sure your `node_modules` folder is populated. If your host machine is a different OS/arch than the Docker container (e.g. Windows), you may need to boot up the container using the CLI and copy the `node_modules` folder to the host first. Once you've copied the `node_modules` folder, if you want nodemon to auto-restart the program on file changes, you will need to add this line to the Node parameters of the run configuration: `./node_modules/.bin/nodemon -L --inspect=0.0.0.0:5858`. 
 
 ## Sample Run Configurations
 
