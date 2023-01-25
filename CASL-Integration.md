@@ -1,0 +1,1 @@
+Glimpse uses [CASL](https://casl.js.org) as the foundation for it's authorization system.
