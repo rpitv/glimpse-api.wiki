@@ -1,0 +1,1 @@
+Glimpse uses [Prisma](https://www.prisma.sh/) as an ORM for interacting with the database.
