@@ -29,7 +29,7 @@ In this situation, if all of the child fields which the user requested have a co
 
 # Maximum complexity
 
-As of writing this, default maximum complexity is currently defined at 500, however this value can (and should) be adjusted as needed. This is a living application early in its life, and our needs will adapt over time. To account for those needs, adjusting maximum complexity may be something that has to happen more than once. You should be sure of the implications of your new complexity value before increasing or decreasing it. If you're decreasing it, will there be any extremely expensive queries which simply cannot be completed anymore, or not in an efficient manner? If you're increasing the cmaximum complexity, are there any cheap operations which perhaps need their cost increased as well?
+As of writing this, default maximum complexity is currently defined at 500, however this value can (and should) be adjusted as needed. This is a living application early in its life, and our needs will adapt over time. To account for those needs, adjusting maximum complexity may be something that has to happen more than once. You should be sure of the implications of your new complexity value before increasing or decreasing it. If you're decreasing it, will there be any extremely expensive queries which simply cannot be completed anymore, or not in an efficient manner? If you're increasing the maximum complexity, are there any cheap operations which perhaps need their cost increased as well?
 
 There is no reason why maximum complexity has to be an application-wide static value. Here are two considerations to take for future iterations of the project:
 
