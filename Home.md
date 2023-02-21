@@ -1,12 +1,8 @@
 <img src="https://imgur.com/dmZSyhe.png" width="200px" alt="RPI TV Glimpse Logo" />
 
-# Glimpse API Wiki
-
-This wiki is intended to provide in-depth documentation on how to setup and develop the Glimpse API.
-
 ## What is Glimpse?
 
-Glimpse is the codename for RPI TV's modern software infrastructure.
+Glimpse is the codename for RPI TV's modern software infrastructure. It was conceptualized and started in late 2019 by Erik Roberts, with the ultimate goal of integrating all of RPI TV's custom software technologies into one large system.
 
 ## Glossary
 
