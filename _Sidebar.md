@@ -1,3 +1,5 @@
+# Table of Contents
+
 * **[Introduction](https://github.com/rpitv/glimpse-api/wiki)**
   * **[Glossary](https://github.com/rpitv/glimpse-api/wiki#glossary)**
 * **[NestJS](https://github.com/rpitv/glimpse-api/wiki/NestJS)**
