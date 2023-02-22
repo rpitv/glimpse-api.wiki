@@ -97,10 +97,43 @@ If a permission is inverted, when the permission check fails, this is the reason
 
 ## Usage
 
+When the user's ability is generated, it is assigned to `Express.Request#permissions`, so you can generally refer to it via `ctx.req.permissions`, or simply `req.permissions`, depending on the context. To check whether the user has permission for a given action and subject, we use the `can` method:
+
+```ts
+const canReadProductions = ctx.req.permissions.can(AbilityActions.Read, "Production");
+```
+
+This method will return true if the user has permission to read _any_ field on _any_ production. In other words, the `fields` array and `conditions` object are completely ignored by this method. To check whether the user has permission to read a specific field, we can pass that in as a third parameter:
+
+```ts
+const canReadProductionNames = ctx.req.permissions.can(AbilityActions.Read, "Production", "name");
+```
+
+However, this still does not take any conditions into account and is simply checking if the user has permission to read the name of _any_ Production. To use conditions, we have to pass in an actual subject, instead of just the subject type, which is where the `subject` method comes into play.
 
 ### `subject` Method
 
-When checking a user's permissions, CASL exports a `subject` method which can be used to apply a subject type to an object, formally defining it as a subject.
+When checking a user's permissions, CASL exports a `subject` method which can be used to apply a subject type to an object, formally defining it as a subject. In JavaScript, not every object has a class or type associated with it: it is just an object with properties. Therefore, when we pass in an object to check conditions, CASL needs to be informed somehow of what subject type an object is. This can perhaps be best explained with a simple example. In the below example, assume the user has the ability to read any Production which has "Women's Hockey" in the name, but nothing else.
+
+```ts
+const womensProduction = { name: "Women's Hockey vs. Harvard" };
+const mensProduction = { name: "Men's Hockey vs. Yale" };
+
+// True -- The user has permission to read _some_ Production.
+ctx.req.permissions.can(AbilityActions.read, "Production");
+
+// Both false -- These are unknown objects, and the user only has permission to read Productions.
+ctx.req.permissions.can(AbilityActions.Read, womensProduction);
+ctx.req.permissions.can(AbilityActions.Read, mensProduction);
+
+// True -- This is a Production which matches the conditions set within the user's ability.
+ctx.req.permissions.can(AbilityActions.Read, subject("Production", womensProduction));
+
+// False -- This is a Production which does NOT the conditions set within the user's ability.
+ctx.req.permissions.can(AbilityActions.Read, subject("Production", mensProduction));
+```
+
+> ℹ️ CASL will attempt to infer a subject type based on it's class name, but not all objects are constructed from classes. Using `subject` is recommended even when you are confident that an object was constructed from a class.
 
 ## Putting it all together
 
