@@ -137,4 +137,4 @@ ctx.req.permissions.can(AbilityActions.Read, subject("Production", mensProductio
 
 ## Putting it all together
 
-Now that you know the format of permissions and abilities, as well as how they are used in code, let's take a look at a more complex example of an ability, and what it entails for what the user is or is not allowed to do. 
+Now that you know the format of permissions and abilities, as well as how they are used in code, let's take a look at a more complex example of an ability, how it is constructed, and what it entails for what the user is or is not allowed to do. 
