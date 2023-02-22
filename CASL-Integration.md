@@ -4,6 +4,8 @@ Glimpse uses [CASL](https://casl.js.org) as the foundation for its authorization
 
 > ℹ️ When we talk about a "user" in this article, we are also referring to clients which have not logged in. These "users" will have guest permissions.
 
+This article goes over the basics of how CASL and CASL's Prisma integration work, however for more in-depth details, it's highly recommended you take a look at the [CASL documentation](https://casl.js.org/v6/en/guide/intro), which itself is quite brief.
+
 ## Abilities
 
 Abilities are a set of [permissions](https://github.com/rpitv/glimpse-api/wiki#permissions) (a.k.a. rules). Whenever a user submits a query to our API, their [GlimpseAbility](https://github.com/rpitv/glimpse-api/wiki#glimpseability) is generated from the database. Currently, these abilities are generated from scratch for each request, however as our needs scale, it may make sense to cache abilities for a short period of time (Or at least the "Guest" ability).
