@@ -74,6 +74,8 @@ Variables can be escaped by putting a `\` before the `$` character. For example,
 
 This article would not be complete without at least briefly mentioning the `accessibleBy` method, exported by `@casl/prisma`. This method will let you easily generate a Prisma conditional input based off of a user's ability. For more information, check out the [`@casl/prisma` documentation](https://casl.js.org/v6/en/package/casl-prisma#finding-accessible-records).
 
+> ⚠️ This method does not take actions or fields into account! It generates a Prisma input which will allow you to filter out objects which the user has permission to _perform_ some action on _some_ field of the given subject type. Action and field checks still need to be performed manually.
+
 ### Inverted
 
 Sometimes, you might want to "invert" a permission, making it deny access to a given resource, instead of allowing it. Note that by default, an empty ability will be completely denying anyway. To add an inverted permission to an empty ability will have no effect. Instead, inversion is used to overwrite an already existing permission. For example, consider a scenario where you want a user to have permission to do everything except delete productions. You could do this by granting the user the following permissions:
