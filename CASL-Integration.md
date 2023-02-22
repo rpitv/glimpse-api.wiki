@@ -72,7 +72,7 @@ Variables can be escaped by putting a `\` before the `$` character. For example,
 
 #### `accessibleBy` Method
 
-This article would not be complete without at least briefly mentioning the `accessibleBy` method, also exported by `@casl/prisma`. This method will let you easily generate a Prisma conditional input based off of a user's ability. For more information, check out the [`@casl/prisma` documentation](https://casl.js.org/v6/en/package/casl-prisma#finding-accessible-records).
+This article would not be complete without at least briefly mentioning the `accessibleBy` method, exported by `@casl/prisma`. This method will let you easily generate a Prisma conditional input based off of a user's ability. For more information, check out the [`@casl/prisma` documentation](https://casl.js.org/v6/en/package/casl-prisma#finding-accessible-records).
 
 ### Inverted
 
