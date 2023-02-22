@@ -56,6 +56,18 @@ Field-based restrictions apply to both actual and virtual properties.
 
 ### Conditions
 
+With the `subject` value on permissions, we're able to control the subject type that a user has access to, but not the specific subject(s). Conditions allow us to do this by applying logical rules that must be met in order for the permission (rule) to pass. Conditions are formatted in simple JSON. Thanks to the [`@casl/prisma`](https://www.npmjs.com/package/@casl/prisma) package, we're able to apply conditions using the same filter conditions scheme that is available in Prisma. You can see a list of available operators [here](https://www.prisma.io/docs/reference/api-reference/prisma-client-reference#filter-conditions-and-operators).
+
+#### Variables
+
+The Glimpse API currently supports three variables which can be used within it's conditions. These variables will be automatically replaced with the correct value when the user's ability is generated.
+
+- `$id` - Replaced with the currently logged in user's ID. If the user is not logged in (i.e., is a guest), then this will be replaced with null. Generally, the `$id` variable should never be used within guest permissions.
+- `$groups` - Replaced with an array of the IDs of groups which the user is a member of. If the user is not logged in (i.e., is a guest), then this will be replaced with an array that just contains the ID of the guest group.
+- `$now` - Replaced with a `Date` object corresponding to the current date/time.
+
+Variables can be escaped by putting a `\` before the `$` character. For example, `\$id` will be replaced with `$id`.
+
 ### Inverted
 
 ### Reason
