@@ -70,6 +70,27 @@ Variables can be escaped by putting a `\` before the `$` character. For example,
 
 ### Inverted
 
+Sometimes, you might want to "invert" a permission, making it deny access to a given resource, instead of allowing it. Note that by default, an empty ability will be completely denying anyway. To add an inverted permission to an empty ability will have no effect. Instead, inversion is used to overwrite an already existing permission. For example, consider a scenario where you want a user to have permission to do everything except delete productions. You could do this by granting the user the following permissions:
+
+```json
+[
+  { 
+    "action": "manage",
+    "subject": "all"
+  }, {
+    "action": "delete",
+    "subject": "Production",
+    "inverted" true
+  }
+]
+```
+
+In general, this is not the recommended way to do this, as it is simply too prone to error. Instead, it's recommended that you create the necessary permissions to grant access to all of the subject types that you want without inversion.
+
+With that said, there may be select few use cases where using inverted permissions is the appropriate course of action. For example, if you want "group A" to inherit all but one permission from "group B", it may make the most sense to make group B the parent of group A, and then add an inverted permission to group A. The alternative would likely be to duplicate almost all of the permissions between groups A and B (which is not necessarily a bad thing).
+
+Use inverted permissions sparingly, and be aware of their caveats. Unlike normal permissions, the order in which inverted permissions are applied is important, and is one of the major reasons why they aren't recommended. When applying inverted permissions, Glimpse will first apply all of the normal permissions for the given scope, and then apply all inverted permissions. A more in-depth example can be found below.
+
 ### Reason
 
 If a permission is inverted, when the permission check fails, this is the reason that will be provided internally by CASL. Glimpse does not currently expose this value, and as such, it is not used. However, it has been added to the permissions data types for the sake of future proofing.
@@ -80,3 +101,7 @@ If a permission is inverted, when the permission check fails, this is the reason
 ### `subject` Method
 
 When checking a user's permissions, CASL exports a `subject` method which can be used to apply a subject type to an object, formally defining it as a subject.
+
+## Putting it all together
+
+Now that you know the format of permissions and abilities, as well as how they are used in code, let's take a look at a more complex example of an ability, and what it entails for what the user is or is not allowed to do. 
