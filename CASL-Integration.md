@@ -286,7 +286,7 @@ Finally, for the Alumni group:
 - Permission 6 restricts members of the Alumni group from updating their own email.
 
 Now that we have all of our permissions defined, we can talk about what happens it comes time to construct a
-GlimpseAbility for John.  The`casl-ability.factory.ts` file is responsible for constructing GlimpseAbilities for users.
+GlimpseAbility for John.  The `casl-ability.factory.ts` file is responsible for constructing GlimpseAbilities for users.
 Since CASL enforces permissions based on which permissions were the last to be applied, we define our GlimpseAbility
 in reverse order, by applying the lowest-priority permissions first. For John, this means his Ability will be
 constructed in the following order:
