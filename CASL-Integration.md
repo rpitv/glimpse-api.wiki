@@ -1,5 +1,3 @@
-# CASL
-
 Glimpse uses [CASL](https://casl.js.org) as the foundation for its authorization system. CASL allows for highly granular
 over a User's permissions, with the ability to control access to individual properties on specific objects. CASL is 
 designed to allow you to get as specific as you desire in your permissions system. We take full advantage of all of
