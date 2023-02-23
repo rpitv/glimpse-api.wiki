@@ -250,7 +250,7 @@ is a completely separate group with its own permissions. Let's now define some p
 
 | ID  | User ID | Action | Subject              | Fields | Conditions                          | Inverted | Reason |
 |-----|---------|--------|----------------------|--------|-------------------------------------|----------|--------|
-| 1   | 1       | read   | `["Image", "Video"]` | NULL   | `{"name": { "contains": "John" } }` | FALSE    | NULL   |
+| 1   | 1       | read   | `["Image", "Video"]` | NULL   | `{"name": { "contains": "John" } }` | ❌        | NULL   |
 
 John by himself has a single permission, which allows him to read any Image or Video which has "John" in the name. This
 isn't the only permission that John has, however. He also inherits permissions from the groups that he is a member of.
@@ -260,13 +260,13 @@ Let's outline those.
 
 | ID  | Group ID | Action | Subject               | Fields                 | Conditions                          | Inverted | Reason |
 |-----|----------|--------|-----------------------|------------------------|-------------------------------------|----------|--------|
-| 1   | 1        | read   | `["User"]`            | NULL                   | `{"id": "$id"}`                     | FALSE    | NULL   |
-| 2   | 1        | update | `["User"]`            | `["mail", "password"]` | `{"id": "$id"}`                     | FALSE    | NULL   |
-| 3   | 1        | read   | `["UserPermission"]`  | NULL                   | `{"userId": "$id"}`                 | FALSE    | NULL   |
-| 4   | 1        | read   | `["GroupPermission"]` | NULL                   | `{"groupId": { "in": "$groups" } }` | FALSE    | NULL   |
-| 5   | 2        | manage | `["all"]`             | NULL                   | NULL                                | FALSE    | NULL   |
-| 6   | 3        | update | `["User"]`            | `["mail"]`             | `{"id": "$id"}`                     | TRUE     | NULL   |
-| 7   | 3        | read   | `["Vote"]`            | NULL                   | `{"expires": { "gt": "$now" } }`    | FALSE    | NULL   |
+| 1   | 1        | read   | `["User"]`            | NULL                   | `{"id": "$id"}`                     | ❌        | NULL   |
+| 2   | 1        | update | `["User"]`            | `["mail", "password"]` | `{"id": "$id"}`                     | ❌        | NULL   |
+| 3   | 1        | read   | `["UserPermission"]`  | NULL                   | `{"userId": "$id"}`                 | ❌        | NULL   |
+| 4   | 1        | read   | `["GroupPermission"]` | NULL                   | `{"groupId": { "in": "$groups" } }` | ❌        | NULL   |
+| 5   | 2        | manage | `["all"]`             | NULL                   | NULL                                | ❌        | NULL   |
+| 6   | 3        | update | `["User"]`            | `["mail"]`             | `{"id": "$id"}`                     | ✅        | NULL   |
+| 7   | 3        | read   | `["Vote"]`            | NULL                   | `{"expires": { "gt": "$now" } }`    | ❌        | NULL   |
 
 Here are all of our group permissions. Let's go through each one, one by one.
 
