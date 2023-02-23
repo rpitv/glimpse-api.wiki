@@ -1,7 +1,7 @@
 Glimpse uses [Prisma](https://www.prisma.sh/) as its primary method of maintaining and interacting with the Glimpse database under the hood. Prisma offers
 two tools which we take advantage of: [Prisma Client](https://www.prisma.sh/client) and [Prisma Migrate](https://www.prisma.sh/migrate). 
 
-# Schema
+# Prisma Schema
 
 Both of these tools rely on a single Prisma schema, which is the single source of truth for how our database is structured, as well as the way our code is capable of interacting with the database via generated ORM code. This file is located at `/prisma/prisma.schema`. Glimpse does not have much in terms of opinions on how our schema file(s) are structured, so for the sake of not being too repetitive, it's recommended that you take a look at the [Prisma schema reference documentation](https://www.prisma.io/docs/concepts/components/prisma-schema) for more information about how these files are structured.
 
@@ -20,7 +20,7 @@ With that said, there are a few standards we implement within our schema.
   - **Indexes** - `table_col1_col2_col3_index`, e.g. `alert_logs_severity_timestamp_index` for the AccessLog table index which indexes severity and
     timestamp, in that order.
 
-# Client
+# Prisma Client
 
 Prisma Client takes our schema and generates a TypeScript library to cleanly interact with our database without having to write SQL ourselves. As an example, the following SQL query is equivalent to the TypeScript code below it, using Prisma.
 
@@ -112,3 +112,5 @@ The Prisma client can then be accessed within your service's methods via `this.p
 Prisma has early beta support for Prisma extensions, which allow you to add custom functionality to your queries, clients, and responses. This is still a preview feature, and we currently aren't using it (Currently held up by https://github.com/prisma/prisma/issues/17948).
 
 With that said, we are still able to extend the Prisma client by adding our own methods to the `PrismaService`. Currently we are doing this to add the `genAuditLog` method, which removes some of the boilerplate of inserting records into the database. This method is also available on transactions, and the inserted records will be rolled back if the transaction is rolled back.
+
+# Prisma Migrate
