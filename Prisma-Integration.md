@@ -105,4 +105,4 @@ constructor(private readonly prisma: PrismaService) {}
 
 The Prisma client can then be accessed within your service's methods via `this.prisma`.
 
-> ℹ️ The `PrismaService` injectable is an extension on the base Prisma client. All methods which would be available on `new PrismaClient()` are available on an instance of `PrismaService`.
+> ℹ️ The `PrismaService` injectable is an extension on the base Prisma client. All methods which would be available on `new PrismaClient()` are available on an injected instance of `PrismaService`.
