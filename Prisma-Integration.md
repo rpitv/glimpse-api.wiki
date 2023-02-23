@@ -106,3 +106,9 @@ constructor(private readonly prisma: PrismaService) {}
 The Prisma client can then be accessed within your service's methods via `this.prisma`.
 
 > ℹ️ The `PrismaService` injectable is an extension on the base Prisma client. All methods which would be available on `new PrismaClient()` are available on an injected instance of `PrismaService`.
+
+## Extensions
+
+Prisma has early beta support for Prisma extensions, which allow you to add custom functionality to your queries, clients, and responses. This is still a preview feature, and we currently aren't using it (Currently held up by https://github.com/prisma/prisma/issues/17948).
+
+With that said, we are still able to extend the Prisma client by adding our own methods to the `PrismaService`. Currently we are doing this to add the `genAuditLog` method, which removes some of the boilerplate of inserting records into the database. This method is also available on transactions, and the inserted records will be rolled back if the transaction is rolled back.
