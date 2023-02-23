@@ -114,3 +114,16 @@ Prisma has early beta support for Prisma extensions, which allow you to add cust
 With that said, we are still able to extend the Prisma client by adding our own methods to the `PrismaService`. Currently we are doing this to add the `genAuditLog` method, which removes some of the boilerplate of inserting records into the database. This method is also available on transactions, and the inserted records will be rolled back if the transaction is rolled back.
 
 # Prisma Migrate
+
+Throughout the lifespan of an application, the database schema is bound to change. Prisma Migrate helps alleviate any "growing pains" that you might encounter when updating your schema. In simple terms, your database schema is defined within your Prisma Schema file, and then Prisma Migrate is responsible for keeping your database schema synced Prisma Migrate already provides great documentation to help you understand how Prisma Migrate functions. If you plan on making changes to the data schema, I highly recommend you give [this article](https://www.prisma.io/docs/concepts/components/prisma-migrate/mental-model) a read.
+
+Here are a few highlights from that article, and tips when using Prisma Migrate:
+
+- In development, Prisma migrations can be generated via the `npx prisma migrate dev` command. This will sync your database with the Prisma schema, and if there are any additional changes to the schema detected, it will prompt you to provide a name for these changes. New changes will be added to a SQL file in a folder within the `/prisma/migrations` directory. These SQL files are the "instructions" for your database to move from one version to the next. All files in this directory should be committed to source control.
+- It is safe to modify the generated SQL files, as long as the end result of your database's schema matches the Prisma schema. In fact, modifying the generated files may often be required in order to prevent data loss.
+  - E.g. If you rename a column within the Prisma schema, Prisma Migrate may interpret this as you deleting one column and adding another, which would drop all data from the original column. You can modify the migration SQL script to properly rename the column and preserve data instead of dropping and recreating.
+- Your database in development is intended to be reset frequently. If you are switching between branches that have different schemas, a database reset will likely be necessary. You can reset the database via `npx prisma migrate reset`, and then re-bootstrap your database via `npm run cli`. See the 
+[Bootstrapping](https://github.com/rpitv/glimpse-api/wiki/Bootstrapping) article for more information.
+- When deploying to production, you should use `npx prisma migrate deploy` to deploy your database changes. It is likely a good idea to take a backup of the database before deploying your migrations.
+  - This command, along with the backup, should be automated with CI/CD. See [issue #73](https://github.com/rpitv/glimpse-api/issues/73) for progress.
+- [Here](https://github.com/rpitv/glimpse-api/commit/f1601ca5e7f4b2e8ad0919cd72181b49b37627a0) is a simple example of how properties can be added to your schema. Future versions of the Glimpse API may require additional steps, as more features are added.
