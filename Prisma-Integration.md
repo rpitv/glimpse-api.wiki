@@ -42,7 +42,7 @@ const user = await this.prisma.user.findFirst({
 
 The returned `user` variable is completely type-safe, which is one of the most attractive features of Prisma. Prisma is a, relatively speaking, young library. You may find at times there are goals that you simply cannot accomplish with Prisma. In these scenarios, you can still use raw SQL queries via [`prisma.$queryRaw`](https://www.prisma.io/docs/concepts/components/prisma-client/raw-database-access), however you may have to sacrifice some type safety.
 
-### Using the client via transactions
+## Using the client via transactions
 
 For every request to the API, we generate a Prisma transaction for the lifetime of the request. In 95% of cases, you will want to perform your database actions through this transaction. We use this transaction so that in the event of any error (whether it be a database constraint error, permissions failure, or otherwise), the transaction will roll back any and all changes that were made during the request. The transaction is available on `Express.Request#prismaTx` (`req.prismaTx`).
 
@@ -52,7 +52,7 @@ For every request to the API, we generate a Prisma transaction for the lifetime 
 
 As an extra safety precaution, `@rule` directive and `@Rule` decorator handlers must set `req.passed` to `true`; leaving it undefined will have the same behavior as if it were set to `false`. For more information, read the [Authorization](https://github.com/rpitv/glimpse-api/wiki/Authorization) article.
 
-#### Example
+### Example
 
 As an example, here is a simplified version of the `createAsset` GraphQL resolver.
 
@@ -85,6 +85,24 @@ The user will receive a Forbidden error.
 
 > ⚠️ This implementation may have significant performance implications, and/or open us up to denial-of-service attacks. In certain scenarios, transactions will lock database tables which they interact with for the lifetime of the transaction. This means if multiple requests are coming in trying to access the same table, one request will have to wait for the other to finish completely before being able to continue. Analysis will need to be done of the impact of this system in production. This may also need to change if there ever comes a time where we need to do a significant amount of computation or await network requests mid-request.
 
-### Using the client directly
+## Using the client directly
 
-In very select circumstances, you may want to make changes to the databaseThe Prisma client is available throughout the NestJS application via the `PrismaService`. To use it, make sure 
+In very select circumstances, you may want to make changes to the database even when the request fails (for example, logging failed login attempts). The Prisma client is available via the `PrismaService`. To use it, make sure the `PrismaModule` is imported into the module you are working with. Here is an example from the `AssetModule`:
+
+```ts
+@Module({
+    providers: [AssetResolver],
+    imports: [PrismaModule]
+})
+export class AssetModule {}
+```
+
+After this, you can inject the Prisma service via dependency injection:
+
+```ts
+constructor(private readonly prisma: PrismaService) {}
+```
+
+The Prisma client can then be accessed within your service's methods via `this.prisma`.
+
+> ℹ️ The `PrismaService` injectable is an extension on the base Prisma client. All methods which would be available on `new PrismaClient()` are available on an instance of `PrismaService`.
