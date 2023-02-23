@@ -10,7 +10,7 @@ This article goes over the basics of how CASL and CASL's Prisma integration work
 it's highly recommended you take a look at the [CASL documentation](https://casl.js.org/v6/en/guide/intro), which itself
 is quite brief.
 
-## Abilities
+# Abilities
 
 Abilities are a set of [permissions](https://github.com/rpitv/glimpse-api/wiki#permissions) (a.k.a. rules). Whenever a
 user submits a query to our API, their [GlimpseAbility](https://github.com/rpitv/glimpse-api/wiki#glimpseability) is 
@@ -29,7 +29,7 @@ Groups can also have a `parent` group. Any permissions from the parent group wil
 Similar to priorities, a parent group's permissions will always be applied before the child groups' permissions, 
 allowing children groups to override parent group permissions.
 
-## Permissions
+# Permissions
 
 Each permission within an ability has up to six properties, however we generally only use four.
 
@@ -49,7 +49,7 @@ however Glimpse does. Glimpse currently supports six types of actions:
 CASL has a built-in special action, `manage`, which grants permission to do **all** actions. It is equivalent to 
 creating six permissions for each of the above actions.
 
-### Subject
+## Subject
 
 The subject of a permission is the entity or type of entity which is being acted upon. For example, you are creating
 a **Production**, or reading a **Category**. Similar to actions, CASL imposes no restrictions on what can or cannot 
@@ -78,7 +78,7 @@ of permissions is an array of strings. Attempting to assign a single string as a
 wish to grant permission to a single subject type, you should instead define it as an array with a single string, e.g. 
 `["Production"]`.
 
-### Fields
+## Fields
 
 Often, we do not want to grant permission to all properties on a subject. For example, we may want a guest user to be 
 able to read the `name`, `description`, and `videos` properties of a `Production`, however we don't want them to be able
@@ -90,7 +90,7 @@ can access (or in the case of [inverted permissions](#Inverted), cannot access).
 
 Field-based restrictions apply to both actual and virtual properties.
 
-### Conditions
+## Conditions
 
 With the `subject` value on permissions, we're able to control the subject type that a user has access to, but not the 
 specific subject(s). Conditions allow us to do this by applying logical rules that must be met in order for the 
@@ -99,7 +99,7 @@ permission (rule) to pass. Conditions are formatted in simple JSON. Thanks to th
 filter conditions scheme that is available in Prisma. You can see a list of available operators 
 [here](https://www.prisma.io/docs/reference/api-reference/prisma-client-reference#filter-conditions-and-operators).
 
-#### Variables
+### Variables
 
 The Glimpse API currently supports three variables which can be used within its conditions. These variables will be 
 automatically replaced with the correct value when the user's ability is generated.
@@ -112,7 +112,7 @@ automatically replaced with the correct value when the user's ability is generat
 
 Variables can be escaped by putting a `\` before the `$` character. For example, `\$id` will be replaced with `$id`.
 
-#### `accessibleBy` Method
+### `accessibleBy` Method
 
 This article would not be complete without at least briefly mentioning the `accessibleBy` method, exported
 by `@casl/prisma`. This method will let you easily generate a Prisma conditional input based off of a user's ability.
@@ -123,7 +123,7 @@ For more information, check out the
 > objects which the user has permission to perform the given action on _some_ field of the given subject type. Field
 > checks still need to be performed manually.
 
-### Inverted
+## Inverted
 
 Sometimes, you might want to "invert" a permission, making it deny access to a given resource, instead of allowing it.
 Note that by default, an empty ability will be completely denying anyway. To add an inverted permission to an empty 
@@ -157,13 +157,13 @@ inverted permissions are applied is important, and is one of the major reasons w
 applying inverted permissions, Glimpse will first apply all of the normal permissions for the given scope, and then 
 apply all inverted permissions. A more in-depth example can be found below.
 
-### Reason
+## Reason
 
 If a permission is inverted, when the permission check fails, this is the reason that will be provided internally by 
 CASL. Glimpse does not currently expose this value, and as such, it is not used. However, it has been added to the 
 permissions data types for the sake of future proofing.
 
-## Usage
+# Usage
 
 When the user's ability is generated, it is assigned to `Express.Request#permissions`, so you can generally refer to 
 it via `ctx.req.permissions`, or simply `req.permissions`, depending on the context. To check whether the user has
@@ -185,7 +185,7 @@ However, this still does not take any conditions into account and is simply chec
 read the name of _any_ Production. To use conditions, we have to pass in an actual subject, instead of just the 
 subject type, which is where the `subject` method comes into play.
 
-### `subject` Method
+## `subject` Method
 
 When checking a user's permissions, CASL exports a `subject` method which can be used to apply a subject type to an
 object, formally defining it as a subject. In JavaScript, not every object has a class or type associated with it: 
@@ -215,7 +215,7 @@ ctx.req.permissions.can(AbilityActions.Read, subject("Production", mensProductio
 > ℹ️ CASL will attempt to infer a subject type based on it's class name, but not all objects are constructed from 
 > classes. Using `subject` is recommended even when you are confident that an object was constructed from a class.
 
-## Putting it all together
+# Putting it all together
 
 Now that you know the format of permissions and abilities, as well as how they are used in code, let's take a look at 
 a more complex example of an ability, how it is constructed, and what it entails for what the user is or is not 
@@ -311,14 +311,14 @@ What if John wasn't a member of the Admin group, but instead just the member gro
 - John can read Votes which have not yet closed.
 - John can read Images and Videos which have "John" in the name.
 
-### Edge Cases
+## Edge Cases
 
-#### What happens in circular group hierarchies?
+### What happens in circular group hierarchies?
 
 Circular hierarchies are not allowed, and should be caught and prevented before a Group's parent ID is saved. However,
 if one is somehow created, the system will detect it and throw an error.
 
-#### What happens when a user is a member of both a group and a child group?
+### What happens when a user is a member of both a group and a child group?
 
 Group permissions are first and foremost applied based on the group's priority. If a user is a member of both a group
 and a child group, the group with the higher priority will be applied first. If the groups have the same priority, the
@@ -350,7 +350,7 @@ This is implementation-specific, and may change in future versions of Glimpse, h
 same.
 </details>
 
-#### What happens when a user is a member of multiple groups with the same priority?
+### What happens when a user is a member of multiple groups with the same priority?
 
 Permissions are applied in the order that they are defined in the database. For this reason, it is recommended
 (although not currently required) that groups be given unique priorities. This is less important if you do not use any
