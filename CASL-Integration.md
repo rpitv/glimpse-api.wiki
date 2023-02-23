@@ -1,13 +1,3 @@
-
-
-<div style="height: 40px">
-
-[<p style="float: left;">< NestJS</p>](https://github.com/rpitv/glimpse-api/wiki/NestJS)
-[<p style="float: right;">Prisma Integration ></p>](https://github.com/rpitv/glimpse-api/wiki/Prisma-Integration)
-
-</div>
-<hr>
-
 # CASL
 
 Glimpse uses [CASL](https://casl.js.org) as the foundation for its authorization system. CASL allows for highly granular
@@ -369,12 +359,3 @@ Permissions are applied in the order that they are defined in the database. For 
 inverted permissions. With normal permissions, the application order does not matter, since all permissions are
 additive. If you use or anticipate potentially ever using inverted permissions, however, having unique priorities
 could resolve issues with permissions not being applied in the expected order.
-
-<hr>
-
-<div style="height: 40px">
-
-[<p style="float: left;">< NestJS</p>](https://github.com/rpitv/glimpse-api/wiki/NestJS)
-[<p style="float: right;">Prisma Integration ></p>](https://github.com/rpitv/glimpse-api/wiki/Prisma-Integration)
-
-</div>
