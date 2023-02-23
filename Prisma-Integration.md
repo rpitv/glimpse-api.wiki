@@ -115,7 +115,7 @@ With that said, we are still able to extend the Prisma client by adding our own 
 
 # Prisma Migrate
 
-Throughout the lifespan of an application, the database schema is bound to change. Prisma Migrate helps alleviate any "growing pains" that you might encounter when updating your schema. In simple terms, your database schema is defined within your Prisma Schema file, and then Prisma Migrate is responsible for keeping your database schema synced Prisma Migrate already provides great documentation to help you understand how Prisma Migrate functions. If you plan on making changes to the data schema, I highly recommend you give [this article](https://www.prisma.io/docs/concepts/components/prisma-migrate/mental-model) a read.
+Throughout the lifespan of an application, the database schema is bound to change. Prisma Migrate helps alleviate any "growing pains" that you might encounter when updating your schema. In simple terms, your database schema is defined within your Prisma Schema file, and then Prisma Migrate is responsible for keeping your database schema in sync. Prisma Migrate already provides great documentation to help you understand how Prisma Migrate functions. If you plan on making changes to the data schema, I highly recommend you give [this article](https://www.prisma.io/docs/concepts/components/prisma-migrate/mental-model) a read.
 
 Here are a few highlights from that article, and tips when using Prisma Migrate:
 
