@@ -5,7 +5,7 @@ two tools which we take advantage of: [Prisma Client](https://www.prisma.sh/clie
 
 # Prisma Schema
 
-Both Prisma Migrate and Prisma Client rely on a Prisma schema, which is the single source of truth for how our database is structured, as well as the way our code is capable of interacting with the database via generated ORM code. This file is located at `/prisma/prisma.schema`. Glimpse does not have much in terms of opinions on how our schema file(s) are structured, so for the sake of not being too repetitive, it's recommended that you take a look at the [Prisma schema reference documentation](https://www.prisma.io/docs/concepts/components/prisma-schema) for more information about how these files are structured.
+Both Prisma Migrate and Prisma Client rely on a Prisma schema, which is the single source of truth for how our database is structured, as well as the way our code is capable of interacting with the database via generated ORM code. This file is located at `/prisma/prisma.schema`. This article will not go into detail about the syntax of Prisma schema files, so it is recommended that you take a look at the [Prisma schema reference documentation](https://www.prisma.io/docs/concepts/components/prisma-schema) for more information about how these files are structured.
 
 With that said, there are a few standards we implement within our schema.
 
