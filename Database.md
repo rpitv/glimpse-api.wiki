@@ -128,3 +128,5 @@ Here are a few highlights from that article, and tips when using Prisma Migrate:
 - When deploying to production, you should use `npx prisma migrate deploy` to deploy your database changes. It is likely a good idea to take a backup of the database before deploying your migrations.
   - This command, along with the backup, should be automated with CI/CD. See [issue #73](https://github.com/rpitv/glimpse-api/issues/73) for progress.
 - [Here](https://github.com/rpitv/glimpse-api/commit/f1601ca5e7f4b2e8ad0919cd72181b49b37627a0) is a simple example of how properties can be added to your schema. Future versions of the Glimpse API may require additional steps, as more features are added.
+
+> ℹ️ Running `npx prisma migrate dev` will automatically also run `npx prisma generate` to generate your Prisma Client.
