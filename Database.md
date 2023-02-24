@@ -22,7 +22,7 @@ With that said, there are a few standards we implement within our schema.
 
 # Prisma Client
 
-Prisma Client takes our schema and generates a TypeScript library to cleanly interact with our database without having to write SQL ourselves. As an example, the following SQL query is equivalent to the TypeScript code below it, using Prisma.
+Prisma Client takes our schema and generates a TypeScript library to cleanly interact with our database without having to write SQL ourselves. This TypeScript library can be generated via `npx prisma generate`, and is located within the `node_modules/@prisma/client` folder. As an example of how to use the client, the following SQL query is equivalent to the TypeScript code below it, using Prisma.
 
 ```sql
 SELECT username, mail FROM users WHERE id = 1;
