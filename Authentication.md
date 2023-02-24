@@ -1,0 +1,1 @@
+NestJS comes bundled with Passport.js for authentication and we use [`express-session`](https://www.npmjs.com/package/express-session) with a Redis session store via [`connect-redis`](https://www.npmjs.com/package/connect-redis) for session storage.
