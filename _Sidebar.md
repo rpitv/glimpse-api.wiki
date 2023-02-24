@@ -5,6 +5,7 @@
 * **[NestJS](https://github.com/rpitv/glimpse-api/wiki/NestJS)**
 * **[CASL Integration](https://github.com/rpitv/glimpse-api/wiki/CASL-Integration)**
 * **[Prisma Integration](https://github.com/rpitv/glimpse-api/wiki/Prisma-Integration)**
+  * **[Prisma Schema](https://github.com/rpitv/glimpse-api/wiki/Prisma-Integration#prisma-schema)**
   * **[Prisma Client](https://github.com/rpitv/glimpse-api/wiki/Prisma-Integration#prisma-client)**
   * **[Prisma Migrate](https://github.com/rpitv/glimpse-api/wiki/Prisma-Integration#prisma-migrate)**
 * **[Authentication](https://github.com/rpitv/glimpse-api/wiki/Authentication)**
