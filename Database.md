@@ -1,4 +1,4 @@
-Glimpse uses [Prisma](https://www.prisma.sh/) as its primary method of maintaining and interacting with the Glimpse database under the hood. Prisma offers
+Glimpse uses PostgreSQL as it's [RDBMS](https://en.wikipedia.org/wiki/Relational_database). Our current Docker Compose files run PostgreSQL 14, which is the currently recommended version of Postgres to use. Glimpse uses [Prisma](https://www.prisma.sh/) as its primary method of maintaining and interacting with the Glimpse database under the hood. Prisma offers
 two tools which we take advantage of: [Prisma Client](https://www.prisma.sh/client) and [Prisma Migrate](https://www.prisma.sh/migrate). 
 
 # Prisma Schema
