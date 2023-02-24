@@ -1,11 +1,11 @@
 Glimpse uses PostgreSQL as it's [RDBMS](https://en.wikipedia.org/wiki/Relational_database). Our current Docker Compose files run PostgreSQL 14, which is the currently recommended version of Postgres to use. Glimpse uses [Prisma](https://www.prisma.sh/) as its primary method of maintaining and interacting with the Glimpse database under the hood. Prisma offers
 two tools which we take advantage of: [Prisma Client](https://www.prisma.sh/client) and [Prisma Migrate](https://www.prisma.sh/migrate). 
 
+> ℹ️ If you are a Computer Science student at RPI and are looking to fulfill a CS elective for your concentration, I highly recommend Database Systems. It will introduce you to both the high-level concepts of relational databases, and to more in-depth concepts of how databases work under the hood, allowing you to better take advantage of indexes, routines, and other features within SQL databases that improve productivity and efficiency.
+
 # Prisma Schema
 
 Both Prisma Migrate and Prisma Client rely on a Prisma schema, which is the single source of truth for how our database is structured, as well as the way our code is capable of interacting with the database via generated ORM code. This file is located at `/prisma/prisma.schema`. Glimpse does not have much in terms of opinions on how our schema file(s) are structured, so for the sake of not being too repetitive, it's recommended that you take a look at the [Prisma schema reference documentation](https://www.prisma.io/docs/concepts/components/prisma-schema) for more information about how these files are structured.
-
-> ℹ️ If you are a Computer Science student at RPI and are looking to fulfill a CS elective for your concentration, I highly recommend Database Systems. It will introduce you to both the high-level concepts of relational databases, and to more in-depth concepts of how databases work under the hood, allowing you to better take advantage of indexes, routines, and other features within SQL databases that improve productivity and efficiency.
 
 With that said, there are a few standards we implement within our schema.
 
