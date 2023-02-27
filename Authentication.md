@@ -49,7 +49,8 @@ export class GraphqlLocalAuthGuard extends AuthGuard("local") {
     async canActivate(context: ExecutionContext): Promise<boolean> {
         const request = getRequest(context); // Get the Express Request object
         const result = (await super.canActivate(context)) as boolean;
-        await super.logIn(request); // Tell the Passport AuthGuard to attempt to log the user in. Throws an error if login fails.
+        // Tell the Passport AuthGuard to attempt to log the user in. Throws an error if login fails.
+        await super.logIn(request);
         return result;
     }
 }
