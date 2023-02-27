@@ -39,6 +39,8 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
 
 The NestJS Passport integration comes with a built-in Guard `AuthGuard`. For each strategy of authentication, you will have a class that extends the return result of `AuthGuard`, which takes the name of the strategy as it's only argument (e.g. `local`, `discord`). The Guard's `canActivate` implementation will then call on Passport.js to initiate authentication. Thus, routes/resolvers annotated with this Guard will prompt Passport to attempt to authenticate you with the passed authentication strategy.
 
+> ℹ️ Passport strategy names are predefined within the strategy, but can be overridden by passing your desired strategy name as a second argument to `PassportStrategy`
+
 Here is a brief example of a simple local username/password login AuthGuard:
 
 ```ts
