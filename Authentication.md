@@ -38,7 +38,7 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
 
 ## User Serialization
 
-
+When our strategies return a User, Passport does not know how to store that user object in the user's session so it persists across multiple requests. We need to inform it how to do so by creating a class that extends `PassportSerializer`. Your class should implement the `serializeUser` and `deserializeUser` methods. This class functions the same as normal Passport.js serialization, just [wrapped in a class](https://github.com/nestjs/passport/blob/b526fc965a6f8002ace357872335ffa7a00c9082/lib/passport/passport.serializer.ts). In Glimpse, we serialize a user as just their user ID, and then re-fetch the user with the corresponding ID during deserialization. You can read more about serialization in the [Passport documentation](https://www.passportjs.org/concepts/authentication/sessions/).
 
 # Strategy Usage
 
