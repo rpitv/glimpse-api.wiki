@@ -5,6 +5,8 @@ In short, Passport is built on "strategies". A strategy is one method of logging
 1. Defining different authentication strategies for Passport.js.
 2. Telling NestJS when to use those strategies via Guards.
 
+> ℹ️ All classes which you create while following this article are automatically detected and registered with NestJS's Passport implementation, so long as you register them as a provider within the AuthModule.
+
 # Strategy Definition
 
 The NestJS Passport integration comes with a method `PassportStrategy` which takes in the Passport.js strategy that you're implementing and returns an extendable class. 
@@ -33,6 +35,9 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
     }
 }
 ```
+
+## User Serialization
+
 
 
 # Strategy Usage
