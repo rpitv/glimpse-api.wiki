@@ -69,7 +69,9 @@ This Guard can then be used by simply annotating the login endpoint/resolver wit
 
 ## Local
 
-Local authentication is done through GraphQL and is relatively straightforward. If a user attempts to log in and their password or username is incorrect, a `UnauthorizedException` is thrown. Passwords are hashed with argon2id, and its parameters are available here: https://github.com/rpitv/glimpse-api/blob/4733af249f6368ec8d30f9a31fa681fe737dc86f/src/auth/auth.service.ts#L8-L13
+Local authentication is done through GraphQL and is relatively straightforward. If a user attempts to log in and their password or username is incorrect, a `UnauthorizedException` is thrown. 
+
+Passwords are hashed with argon2id, and its parameters are defined within the `AuthService` file. Since accounts can also be created using the CLI, the parameters are also copy-pasted within the `cli.ts` file. Any changes to the parameters in one file should be duplicated to the other. These parameters should eventually be moved to a single point of truth.
 
 ## OAuth (Discord)
 
