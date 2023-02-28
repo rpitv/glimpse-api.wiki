@@ -2,7 +2,7 @@
 
 Authorization in the Glimpse API takes advantage of GraphQL directives to apply [CASL](https://casl.js.org/v6/en/guide/intro) rules. Directives allow you to perform actions before and after the resolver is called. Directives also allow you to transform the response before sending it to the client.
 
-You might be wondering how authorization is handled outside of GraphQL requests. For that, a bit of backstory into how the rule directives came to be may be helpful. For that, read the dropdown below. Otherwise, if you only care about authorization in GraphQL contexts, then carry on!
+Authorization for non-GraphQL contexts (e.g. HTTP) is currently not supported. If you believe that you need this functionality for your You might be wondering how authorization is handled outside of GraphQL requests. For that, a bit of backstory into how the rule directives came to be may be helpful. For that, read the dropdown below. Otherwise, if you only care about authorization in GraphQL contexts, then carry on!
 
 <details>
 <summary>Plan A: NestJS Interceptors</summary>
