@@ -62,3 +62,27 @@ export class GraphqlLocalAuthGuard extends AuthGuard("local") {
 ```
 
 This Guard can then be used by simply annotating the login endpoint/resolver with: `@UseGuards(GraphqlLocalAuthGuard)`.
+
+# Strategies
+
+> ℹ️ The method of authentication is stored within the `loginMethod` property on the request session. If a user re-authenticates, this variable will be overwritten with their latest method of authentication.
+
+## Local
+
+Local authentication is done through GraphQL and is relatively straightforward. If a user attempts to log in and their password or username is incorrect, a `UnauthorizedException` is thrown. Passwords are hashed with argon2id, and its parameters are available here: https://github.com/rpitv/glimpse-api/blob/4733af249f6368ec8d30f9a31fa681fe737dc86f/src/auth/auth.service.ts#L8-L13
+
+## OAuth (Discord)
+
+While perhaps possible, OAuth authentication does not go through GraphQL, primarily because there is no need for it and it is simpler to implement through standard RESTful endpoints which redirect the user to the appropriate location. On successful OAuth, Glimpse will redirect to the URI within the `OAUTH_SUCCESS_REDIRECT` variable. Similarly, a failed OAuth will redirect to the `OAUTH_FAIL_REDIRECT` URI.
+
+### Custom Redirects
+
+Users can pass in custom redirects that they want to be redirected to after successful OAuth with the `redirect` query parameter. Once OAuth succeeds, Glimpse will redirect to the URI provided instead of `OAUTH_SUCCESS_REDIRECT`, so long as the URI is relative or has a hostname which is contained within `LOGIN_REDIRECT_HOSTS`. On OAuth failure, Glimpse will redirect to the `OAUTH_FAIL_REDIRECT` URI still, but with the redirect appended as a query parameter.
+
+Since OAuth is a stateful multi-request protocol, we need to persist the redirect in some way. The redirect the user provides is stored in plaintext in a cookie with the name set by config variable `LOGIN_REDIRECT_COOKIE_NAME`. This cookie is ephemeral and has a max lifespan of 10 minutes. However, OAuth flow usually takes only a few seconds, or a minute at most. When the user completes OAuth, the cookie is deleted. If OAuth fails, the cookie will be re-created if the user attempts to authenticate again.
+
+### `OAuthException`
+
+OAuth failure redirects are initiated by throwing an `OAuthException` within a class that is filtered by `OAuthExceptionFilter`. The `OAuthException` constructor takes in an error code and an optional `Error` as its arguments. The error code is a string which is included in the redirect in the `error` query string parameter. The user-provided redirect is extracted from the `LOGIN_REDIRECT_COOKIE_NAME` cookie and also included in the `redirect` query string parameter, if applicable.
+
+> ⚠️ `OAuthExceptionFilter` and `OAuthException` should not be used on/within GraphQL resolvers. Its behavior is undefined.
