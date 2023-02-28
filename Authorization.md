@@ -1,6 +1,26 @@
 # Overview
 
-Authorization in the Glimpse API takes advantage of [NestJS interceptors](https://docs.nestjs.com/interceptors) to apply [CASL](https://casl.js.org/v6/en/guide/intro) rules. NestJS interceptors function very similarly to Express middleware, but allow you to perform actions before and after the method handler (or in the case of GraphQL, the resolver) is called. Interceptors also allow you to transform the response before sending it to the client.
+Authorization in the Glimpse API takes advantage of GraphQL directives to apply [CASL](https://casl.js.org/v6/en/guide/intro) rules. Directives allow you to perform actions before and after the resolver is called. Directives also allow you to transform the response before sending it to the client.
+
+You might be wondering how authorization is handled outside of GraphQL requests. For that, a bit of backstory into how the rule directives came to be may be helpful. For that, read the dropdown below. Otherwise, if you only care about authorization in GraphQL contexts, then carry on!
+
+<details>
+<summary>Plan A: NestJS Interceptors</summary>
+
+<hr>
+
+When originally building the authorization system for the Glimpse API, everything was built on NestJS interceptors which, similarly to directives, allow you to perform logic before and after requests. NestJS is designed with RESTful applications in mind first, but still treats GraphQL as a first-class citizen. To my delight, NestJS interceptors are purported to work perfectly within GraphQL contexts as well as the typical HTTP contexts. Instead of just intercepting the whole initial HTTP GraphQL request, interceptors appeared to be capable of intercepting at the resolver-level. This would have been perfect for our application, as it would allow us to have a single `@Rule` interceptor within our code that can be applied to either GraphQL resolvers or classical HTTP endpoints, and the blackbox behavior would remain the same.
+
+This worked well for a while, but unfortunately once it came time to implement and test nested relational resolvers, I quickly realized that NestJS interceptors weren't going to cut it. [NestJS interceptors can only be applied to top-level resolvers within the built-in `Query`, `Mutation`, and `Subscription` types](https://github.com/nestjs/graphql/issues/320). Bummer!
+
+The backup plan was to ultimately split the way in which rules are applied into two systems: GraphQL directives for GraphQL contexts, and continue to use NestJS interceptors for HTTP contexts. Under the hood, both systems would still call the same functions to handle permission checks. This works, however a few minor shortcuts were taken to get the old interceptor-based system working seamlessly with the new directive-based system. 
+
+At this point in the life of the API, there is no need for authorization within HTTP contexts. It was going to be there and ready to go with the interceptors in case it was needed, however with the departure from the interceptors system for GraphQL contexts, it did not make sense to spend time polishing and testing a feature which we may never use. For this reason, while much of the code is still there for the NestJS interceptors, **it is not recommended you use it without a test suite, or at least thoroughly manually testing it.**
+
+The NestJS interceptor can be applied via the `@Rule` decorator (`/src/casl/rule.decorator.ts`) and the logic for detecting and applying those rules is handled within the CASL interceptor (`/src/casl/casl.interceptor.ts`). Again, **these files should be considered incomplete**. If a valid use-case for them does not come up in the near future, they should be considered for deletion, and brought back and updated further down the road if ever necessary.
+
+<hr>
+</details>
 
 Glimpse's authorization flow is handled by the files located in the [`/src/casl`](https://github.com/rpitv/glimpse-api/blob/master/src/casl/) directory.
 - `casl.module.ts` - The CASL module which can be imported into other [NestJS modules](https://docs.nestjs.com/modules), allowing you to use CASL services within those modules.
@@ -19,7 +39,7 @@ When a user requests a protected resource, we want to verify that the user can o
 - Update
 - Delete
 
-For most of the remainder of this article, we're going to talk about performing these actions against a "Production" type resource, however the same concepts apply to all types of resources. Before reading further, it may be helpful to read the article on [CASL authorization](https://github.com/rpitv/glimpse-api/wiki/CASL-Integration) and [terminology](https://github.com/rpitv/glimpse-api/wiki/Terminology).
+> ℹ️ For most of the remainder of this article, we're going to talk about performing these actions against a "Production" type resource, however the same concepts apply to all types of resources. Before reading further, it may be helpful to read the article on [CASL authorization](https://github.com/rpitv/glimpse-api/wiki/CASL-Integration).
 
 ## Read One
 
