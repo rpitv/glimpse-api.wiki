@@ -5,7 +5,7 @@ Authorization in the Glimpse API takes advantage of GraphQL directives to apply 
 Glimpse's authorization flow is handled by the files located in the [`/src/casl`](https://github.com/rpitv/glimpse-api/blob/master/src/casl/) directory.
 - `casl.module.ts` - The CASL module which can be imported into other [NestJS modules](https://docs.nestjs.com/modules), allowing you to use CASL services within those modules.
 - `casl-ability.factory.ts` - A [NestJS Provider](https://docs.nestjs.com/providers) that allows you to generate CASL abilities for a given user. This is done immediately for you within the CASL interceptor.
-- `casl.interceptor.ts` - **Deprecated**, HTTP-only. See dropdown below.
+- `casl.interceptor.ts` - An NestJS interceptor that sets up the user's CASL permissions before processing an HTTP request.
 - `casl.plugin.ts` - An Apollo plugin that sets up the user's CASL permissions before processing a GraphQL request.
 - `casl.helper.ts` - A NestJS Provider with a number of helper functions for CASL rules checks. Primarily, this class includes methods to test CASL abilities against Rules, and is used within the CASL interceptor.
 - `rules.decorator.ts` - **Deprecated**, HTTP-only. See dropdown below.
