@@ -24,9 +24,7 @@ This worked well for a while, but unfortunately once it came time to implement a
 
 The backup plan was to ultimately split the way in which rules are applied into two systems: GraphQL directives for GraphQL contexts, and continue to use NestJS interceptors for HTTP contexts. Under the hood, both systems would still call the same functions to handle permission checks. This works, however a few minor shortcuts were taken to get the old interceptor-based system working seamlessly with the new directive-based system. 
 
-At this point in the life of the API, there is no need for authorization within HTTP contexts. It was going to be there and ready to go with the interceptors in case it was needed, however with the departure from the interceptors system for GraphQL contexts, it did not make sense to spend time polishing and testing a feature which we may never use. For this reason, while much of the code is still there for the NestJS interceptors, **it is considered deprecated, and not recommended you use it without a test suite, or at least thoroughly manually testing it.**
-
-The NestJS interceptor can be applied via the `@Rule` decorator (`/src/casl/rule.decorator.ts`) and the logic for detecting and applying those rules is handled within the CASL interceptor (`/src/casl/casl.interceptor.ts`). Again, **these features should be considered deprecated**. If a valid use-case for them does not come up in the near future, they should be considered for deletion, and brought back and updated further down the road if ever necessary.
+At this point in the life of the API, there is no need for authorization within HTTP contexts. It was going to be there and ready to go with the interceptors in case it was needed, however with the departure from the interceptors system for GraphQL contexts, it did not make sense to spend time polishing and testing a feature which we may never use. For this reason, the `@Rule` decorator now only supports GraphQL resolvers. If a valid use-case for rules in HTTP contexts comes up in the future, open an issue to update the `@Rule` decorator to support both GraphQL and HTTP contexts.
 
 <hr>
 </details>
