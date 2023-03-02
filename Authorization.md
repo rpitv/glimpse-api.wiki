@@ -58,6 +58,17 @@ On the other hand, if permission checks fail, then the rule handler should set `
 
 > ❗Currently, each rule handler must check whether the `next` function set `Express.Request#passed` to false, and stop execution if so. These checks are not performed automatically.
 
+Rule handlers are also passed the original rule definition, which contains the `subject` and any options. Specifically, `RuleDef` is defined as:
+
+```ts
+type RuleDef = {
+    fn: RuleHandler;
+    subject: AbilitySubjects | null;
+    options?: RuleOptions;
+};
+```
+
+`fn` will always be a reference to the handler itself.
 
 ## `@rule` Directive
 
