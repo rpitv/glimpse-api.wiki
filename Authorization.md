@@ -29,21 +29,69 @@ At this point in the life of the API, there is no need for authorization within 
 <hr>
 </details>
 
+# `@Rule` Decorator
+
+Rules are applied to GraphQL resolvers using the `@Rule` decorator. This decorator is in fact just a wrapper around the GraphQL `@rule` directive, which provides some features not available when using the `@rule` directive directly:
+
+- Automatic rule handler registration
+- Abstraction of rule handler IDs
+- Type safety
+
+This might not mean much to you right now, so let's go through how the `@Rule` decorator works under the hood.
+
+## Rule Handlers
+
+Each rule is defined using a `RuleHandler`. A `RuleHandler` is defined as:
+
+```ts
+type RuleHandler<T = any> = (
+    context: ExecutionContext | GraphQLResolverArgs,
+    rule: RuleDef,
+    next: () => Observable<T>,
+    caslHelper: CaslHelper
+) => Observable<T>;
+```
+
+Rule handlers are responsible for executing checks based on the current context (e.g. the user's permissions). If permission checks pass, then the rule handler should call the next rule handler via the passed `next` function. If there are no more rule handlers to call, then the `next` function will call the actual resolver.
+
+On the other hand, if permission checks fail, then the rule handler should set `Express.Request#passed` from the context to `false` and stop execution. Rule handlers can perform checks (and fail) after the `next` function has been called. If a rule check fails after the resolver has been called, the resolver's changes are rolled back (see [Database](https://github.com/rpitv/glimpse-api/wiki/Database/)).
+
+> ❗Currently, each rule handler must check whether the `next` function set `Express.Request#passed` to false, and stop execution if so. These checks are not performed automatically.
+
+
+## `@rule` Directive
+
+The GraphQL `@rule` directive has three arguments:
+
+- **id** - The ID of the registered rule handler to apply.
+- **subject** - The subject to pass to the rule, if applicable. Can be `null` if a given rule handler doesn't expect or require a subject.
+- **options** - A `RuleOptions` object with any additional options to supply to the RuleHandler. Optional.
+
+> ℹ️ In NestJS, GraphQL directives will not appear in the final schema.
+
+GraphQL directives are applied via the built-in decorator `@Directive` which takes the directive as a string argument. This isn't ideal, since there is no type safety or syntax highlighting. As an example, a typical rule directive may look something like this:
+
+```ts
+@Directive('@rule(id: "rule-id", subject: User, options: { name: "Custom rule name" })')
+```
+
+
 # Authorization Steps
 
-When a user requests a protected resource, we want to verify that the user can or cannot access the resource they're requesting in as few steps as possible. Evaluating CASL rules is much cheaper than querying the database, so we evaluate a user's permissions often. In general, there are five types of [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) queries for a given resource type:
+When a user requests a protected resource, we want to verify that the user can or cannot access the resource they're requesting in as few steps as possible. Evaluating CASL rules is much cheaper than querying the database, so we evaluate a user's permissions often. There are six primary types of [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) resolvers for a generic resource type:
 
 - Read one
 - Read many
 - Create
 - Update
 - Delete
+- Count
 
 > ℹ️ For most of the remainder of this article, we're going to talk about performing these actions against a "Production" type resource, however the same concepts apply to all types of resources. Before reading further, it may be helpful to read the article on [CASL authorization](https://github.com/rpitv/glimpse-api/wiki/CASL-Integration).
 
 ## Read One
 
-Reading a single record from the database is the simplest action when it comes to authorizing a user.
+Reading a single record from the database is perhaps the simplest action when it comes to authorizing a user.
 
 1. Check the user has permission to read at least one field on at least one Production.
 2. Check the user has permission to read all the requested fields on at least one Production.
