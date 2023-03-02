@@ -2,6 +2,8 @@
 
 Authorization in the Glimpse API takes advantage of GraphQL directives to apply [CASL](https://casl.js.org/v6/en/guide/intro) rules. Directives allow you to perform actions before and after the resolver is called. Directives also allow you to transform the response before sending it to the client.
 
+> ℹ️ Before reading further, it may be helpful to read the article on Glimpse's [CASL integration](https://github.com/rpitv/glimpse-api/wiki/CASL-Integration).
+
 Glimpse's authorization flow is handled by the files located in the [`/src/casl`](https://github.com/rpitv/glimpse-api/blob/master/src/casl/) directory.
 - `casl.module.ts` - The CASL module which can be imported into other [NestJS modules](https://docs.nestjs.com/modules), allowing you to use CASL services within those modules.
 - `casl-ability.factory.ts` - A [NestJS Provider](https://docs.nestjs.com/providers) that allows you to generate CASL abilities for a given user. This is done immediately for you within the CASL interceptor.
@@ -147,18 +149,9 @@ The `RuleType` values are simply strings which are mapped to a `RuleHandler` int
 
 If you find that you are using a specific rule handler very frequently, you can define a `RuleType` value for it. Simply add a value to the `RuleType` enum and then map that enum value to the handler within the `ruleHandlers` variable in `rule.decorator.ts`.
 
-# Authorization Steps
+Let's go over the implementation details for each of these default rule types, and what they are doing within their rule handlers.
 
-When a user requests a protected resource, we want to verify that the user can or cannot access the resource they're requesting in as few steps as possible. Evaluating CASL rules is much cheaper than querying the database, so we evaluate a user's permissions often. There are six primary types of [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) resolvers for a generic resource type:
-
-- Read one
-- Read many
-- Create
-- Update
-- Delete
-- Count
-
-> ℹ️ For most of the remainder of this article, we're going to talk about performing these actions against a "Production" type resource, however the same concepts apply to all types of resources. Before reading further, it may be helpful to read the article on [CASL authorization](https://github.com/rpitv/glimpse-api/wiki/CASL-Integration).
+> ℹ️ For most of the remainder of this article, we're going to talk about performing these actions against a "Production" type resource, however the same concepts apply to all types of resources.
 
 ## Read One
 
