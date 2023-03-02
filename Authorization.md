@@ -8,8 +8,8 @@ Glimpse's authorization flow is handled by the files located in the [`/src/casl`
 - `casl.interceptor.ts` - An NestJS interceptor that sets up the user's CASL permissions before processing an HTTP request.
 - `casl.plugin.ts` - An Apollo plugin that sets up the user's CASL permissions before processing a GraphQL request.
 - `casl.helper.ts` - A NestJS Provider with a number of helper functions for CASL rules checks. Primarily, this class includes methods to test CASL abilities against Rules, and is used within the CASL interceptor.
-- `rules.decorator.ts` - **Deprecated**, HTTP-only. See dropdown below.
-- `rule.directive.ts` - A class containing definitions for the GraphQL `@rule` and `@custom_rule` directives. These directives can be applied to resolvers to easily define required permissions for a given resource.
+- `rules.decorator.ts` - `@Rule` decorator; type-safe wrapper around the GraphQL `@rule` directive.
+- `rule.directive.ts` - A class containing definitions for the GraphQL `@rule` directive. These directives can be applied to resolvers to easily define required permissions for a given resource. Underlying mechanism used by `rules.decorator.ts`.
 
 Authorization for non-GraphQL contexts (e.g. HTTP) is currently not supported. If you believe that you need this functionality for future features of the API, please read the dropdown below. Otherwise, if you only care about authorization in GraphQL contexts, then carry on!
 
