@@ -68,7 +68,23 @@ type RuleDef = {
 };
 ```
 
-`fn` will always be a reference to the handler itself.
+`fn` will always be a reference to the handler itself. Please check the [in-code documentation](https://github.com/rpitv/glimpse-api/blob/master/src/casl/rule.decorator.ts) for the `RuleOptions` type to see what options are available.
+
+### Registering handlers
+
+In the GraphQL schema, we aren't able to reference these defined `RuleHandler` functions directly, or put the code inline within the `@rule` directive definition. Instead, to actually use a `RuleHandler`, it first needs to be registered and given an ID. That ID can then be used within the schema to refer to the corresponding `RuleHandler`.
+
+To register a `RuleHandler`, you can pass the handler into the `registerHandler` function exported from `rule.decorator.ts`. This function will return the handler's ID, which is guaranteed to be unique. Optionally, you may pass in a custom ID as the second argument to this function. If a handler has already been registered with the passed ID, an Error will be thrown.
+
+> ℹ️ Automatic IDs are generated based on a hash of the `RuleHandler`'s source code. In the event of a collision, a hash of the hash is taken until a unique ID is found.
+
+> ℹ️ If you attempt to register a handler which has already been registered, the same ID will be returned. However, it must be a reference to the same function object in memory. If you pass in a different function which has the exact same source code, it will be registered as a second handler, despite having the same behavior.
+
+There are a few additional utility functions exported by `rule.decorator.ts` which you may find helpful:
+
+- `getRuleHandlerId` - Generate the ID for a handler without actually registering it.
+- `getRuleHandlerForRuleType` - Get the `RuleHandler` for a built-in `RuleType` (e.g. `RuleType.ReadOne`). We will discuss `RuleType`s later.
+- `getRuleHandler` - Get the `RuleHandler` function for a given ID. Returns null if no `RuleHandler` exists under the given ID.
 
 ## `@rule` Directive
 
@@ -83,9 +99,53 @@ The GraphQL `@rule` directive has three arguments:
 GraphQL directives are applied via the built-in decorator `@Directive` which takes the directive as a string argument. This isn't ideal, since there is no type safety or syntax highlighting. As an example, a typical rule directive may look something like this:
 
 ```ts
-@Directive('@rule(id: "rule-id", subject: User, options: { name: "Custom rule name" })')
+@Directive('@rule(id: "e089f461c834bd960178001271c8c03c", subject: User, options: { name: "Custom rule name" })')
 ```
 
+As long as you register your `RuleHandler` before calling this directive, and then use the directive ID within the `Directive` call, this works fine. However, dealing with IDs isn't _IDeal_, and it'd be nice to have some type-safety and syntax highlighting.
+
+## Bringing it all Together
+
+The `@Rule` decorator is an abstraction of the `@rule` directive which takes care of registering handlers for you, while also providing type safety and syntax highlighting. When using `@Rule`, you do not have to worry about the underlying IDs. Instead, you can pass the handler directly.
+
+```ts
+@Rule(yourRuleHandler, User, { name: "Custom rule name" })
+```
+
+Rule handlers can also be inline:
+
+```ts
+@Rule((ctx, rule, next, caslHelper) => {
+  return next();
+}, User, { name: "Custom rule name" })
+```
+
+> ℹ️ The `@Rule` decorator does not currently support registering handlers under a custom ID. If this is necessary, for now you must use the `@rule` directive directly.
+
+> ⚠️ Inline rules should only be used if you are using that rule in one location. If you do otherwise, ignoring the fact that you are copy-pasting code, you are also needlessly registering two instances of the exact same function. Instead, use one function and reference it in multiple locations, as seen in the previous example.
+
+# Rule Types
+
+`RuleType`s (also called rule types, or built-in rule handlers) are a shorthand, more human-readable way of referring to specific `RuleHandler`s. In general, the Glimpse API is composed of six different types of resolvers:
+
+- Read one
+- Read many
+- Create
+- Update
+- Delete
+- Count
+
+Across Glimpse's 25+ different resource types, at least some of these six resolvers are used on all of them. Instead of importing and referring to the corresponding `RuleHandler` for each of these, the `@Rule` decorator can take in a `RuleType` instead of a `RuleHandler` as its first argument.
+
+```ts
+@Rule(RuleType.ReadOne, User, { name: "Custom rule name" })
+```
+
+The `RuleType` values are simply strings which are mapped to a `RuleHandler` internally. This allows the `CaslHelper` (and by extension, `@rule` directive) to infer the rule's name based on the `RuleType` when a name is not explicitly set within the options.
+
+> ℹ️ `RuleHandler`s which do not correspond to a `RuleType` are sometimes referred to as "custom rule handlers".
+
+If you find that you are using a specific rule handler very frequently, you can define a `RuleType` value for it. Simply add a value to the `RuleType` enum and then map that enum value to the handler within the `ruleHandlers` variable in `rule.decorator.ts`.
 
 # Authorization Steps
 
