@@ -176,28 +176,23 @@ If any of the above checks fail, `req.passed` is set to `false` and the rule han
 
 ## Create
 
-WIP
+1. Checks the user has permission to create at least one field on Productions.
+2. Checks the user has permission to create all of the submitted fields on Productions.
+3. Calls `next` and makes sure `req.passed` is not `false`.
+4. Checks the user has permission to create at least one field on the Production returned by `next`.
+5. Check the user has permission to create all of the submitted fields on the Production returned by `next`. Notably, generated fields are not checked. See [#79](https://github.com/rpitv/glimpse-api/issues/79).
 
-- Check the user has permission to create at least one field on objects of the given type
-- Check the user has permission to create all the supplied fields on objects of the given type
-- Tentatively create the object via a transaction
-- Check the user has permission to create at least one field on the object
-- Check the user has permission to create all the fields on the object, including defaults
-- Save the transaction, or rollback if either of the previous two checks failed.
+If any of the above checks fail, `req.passed` is set to `false` and the rule handler returns `null`. Otherwise, the value returned by `next` is piped through the "Read One" rule handler. If the `defer` option is set, steps 1 and 2 are skipped. You can view the implementation [here](https://github.com/rpitv/glimpse-api/blob/master/src/casl/rule-handlers/create.ts).
 
 ## Update
 
-WIP
+1. Checks the user has permission to read at least one field on at least one Production.
+2. Checks the user has permission to read all of the requested fields on at least one Production.
+3. Calls `next` and makes sure `req.passed` is not `false`.
+4. Checks the user has permission to read at least one field on the Production returned by `next`.
+5. Check the user has permission to read all of the requested fields on the Production returned by `next`.
 
-- Check the user has permission to update at least one field on objects of the given type
-- Check the user has permission to update all the supplied fields on objects of the given type
-- Get the object to be updated
-- Check the user has permission to update at least one field on the object
-- Check the user has permission to update all the fields on the object
-- Tentatively update the object via a transaction
-- Check the user has permission to update at least one field on the object
-- Check the user has permission to update all the fields on the object
-- Save the transaction, or rollback if either of the previous two checks failed.
+If any of the above checks fail, `req.passed` is set to `false` and the rule handler returns `null`. Otherwise, `req.passed` is set to `true` and the Production returned by `next` is returned. If the `defer` option is set, steps 1 and 2 are skipped. You can view the implementation [here](https://github.com/rpitv/glimpse-api/blob/master/src/casl/rule-handlers/readOne.ts).
 
 ## Delete
 
