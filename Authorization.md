@@ -165,7 +165,7 @@ If any of the above checks fail, `req.passed` is set to `false` and the rule han
 
 1. Checks the user has permission to read at least one field on at least one Production.
 2. If sorting arguments were provided, checks the user has permission to sort by all of the fields they wish to sort by.
-3. If filtering arguments were provided, checks the user has permission to filter by all of the fields they wish to sort by.
+3. If filtering arguments were provided, checks the user has permission to filter by all of the fields they wish to filter by.
 4. If a `cursor` pagination argument was provided, checks the user has permission to sort by the `id` field.
 5. Checks the user has permission to read all of the requested fields on at least one Production.
 6. Calls `next` and makes sure `req.passed` is not `false`.
@@ -186,21 +186,32 @@ If any of the above checks fail, `req.passed` is set to `false` and the rule han
 
 ## Update
 
-1. Checks the user has permission to read at least one field on at least one Production.
-2. Checks the user has permission to read all of the requested fields on at least one Production.
+1. Checks the user has permission to update at least one field on at least one Production.
+2. Checks the user has permission to update all of the submitted fields on at least one Production.
 3. Calls `next` and makes sure `req.passed` is not `false`.
-4. Checks the user has permission to read at least one field on the Production returned by `next`.
-5. Check the user has permission to read all of the requested fields on the Production returned by `next`.
+4. Checks the user has permission to update at least one field on the Production returned by `next`.
+5. Check the user has permission to update all of the submitted fields on the Production returned by `next`. Notably, generated fields are not checked. See [#79](https://github.com/rpitv/glimpse-api/issues/79).
 
-If any of the above checks fail, `req.passed` is set to `false` and the rule handler returns `null`. Otherwise, `req.passed` is set to `true` and the Production returned by `next` is returned. If the `defer` option is set, steps 1 and 2 are skipped. You can view the implementation [here](https://github.com/rpitv/glimpse-api/blob/master/src/casl/rule-handlers/readOne.ts).
+If any of the above checks fail, `req.passed` is set to `false` and the rule handler returns `null`. Otherwise, the value returned by `next` is piped through the "Read One" rule handler. If the `defer` option is set, steps 1 and 2 are skipped. You can view the implementation [here](https://github.com/rpitv/glimpse-api/blob/master/src/casl/rule-handlers/update.ts).
+
+Note that this rule handler does not check that the user has permission to update the Production before it has been updated. It only checks that the user has permission to update objects of the Production type. Currently, the resolver must perform this check itself. Future versions of the API may improve this.
 
 ## Delete
 
-WIP
+1. Checks the user has permission to delete at least one field on at least one Production.
+3. Calls `next` and makes sure `req.passed` is not `false`.
+4. Checks the user has permission to update at least one field on the Production returned by `next`.
 
-- Check the user has permission to delete objects of the given type*
-- Get the object to be deleted
-- Check the user has permission to delete the object
-- Delete the object
+If any of the above checks fail, `req.passed` is set to `false` and the rule handler returns `null`. Otherwise, the value returned by `next` is piped through the "Read One" rule handler. If the `defer` option is set, steps 1 is skipped. You can view the implementation [here](https://github.com/rpitv/glimpse-api/blob/master/src/casl/rule-handlers/count.ts).
 
-*NOTE: Field-based permissions do not make sense in the context of record deletion. There should be constraints (either in code or the database itself) to specifically prevent field restrictions from being set on delete rules.
+Note that this rule handler does not check that the user has permission to delete the Production before it has been deleted. It only checks that the user has permission to delete objects of the Production type. Currently, the resolver must perform this check itself. Future versions of the API may improve this.
+
+Also note that field-based permissions do not make sense in the context of record deletion. There should be constraints (either in code or the database itself) to specifically prevent field restrictions from being set on delete rules. Users either have permission to delete an object in its entirety, or not at all. To delete specific fields, you probably want to instead update the object and set the relevant fields to null.
+
+## Count
+
+1. Checks the user has permission to read at least one field on at least one Production.
+3. If filtering arguments were provided, checks the user has permission to filter by all of the fields they wish to filter by.
+6. Calls `next` and makes sure `req.passed` is not `false`.
+
+If any of the above checks fail, `req.passed` is set to `false` and the rule handler returns `null`. Otherwise, `req.passed` is set to `true` and the Production returned by `next` is returned. If the `defer` option is set, steps 1 and 2 are completed after `next` has been called. You can view the implementation [here](https://github.com/rpitv/glimpse-api/blob/master/src/casl/rule-handlers/count.ts).
