@@ -1,1 +1,1 @@
-Types (also called entities or resource types) are the container for all data handled by Glimpse.
+Types (also called entities or resource types) are the containers for all data handled by Glimpse.
