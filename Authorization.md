@@ -172,7 +172,7 @@ If any of the above checks fail, `req.passed` is set to `false` and the rule han
 7. Checks the user has permission to read at least one field on all of the Productions returned by `next`.
 8. Check the user has permission to read all of the requested fields on all of the Productions returned by `next`.
 
-If any of the above checks fail, `req.passed` is set to `false` and the rule handler returns `null`. Otherwise, `req.passed` is set to `true` and the Production returned by `next` is returned. If the `defer` option is set, steps 1 and 5 are skipped and steps 2-4 are completed after `next` has been called. If the `strict` option is set, fields which the user doesn't have permission to read in step 9 are set to null, and execution continues. The returned value is the modified list of Productions. You can view the implementation [here](https://github.com/rpitv/glimpse-api/blob/master/src/casl/rule-handlers/readMany.ts).
+If any of the above checks fail, `req.passed` is set to `false` and the rule handler returns `null`. Otherwise, `req.passed` is set to `true` and the Production returned by `next` is returned. If the `defer` option is set, steps 1 and 5 are skipped and steps 2-4 are completed after `next` has been called. If the `strict` option is set, fields which the user doesn't have permission to read in step 8 are set to null, and execution continues. The returned value is the modified list of Productions. You can view the implementation [here](https://github.com/rpitv/glimpse-api/blob/master/src/casl/rule-handlers/readMany.ts).
 
 ## Create
 
