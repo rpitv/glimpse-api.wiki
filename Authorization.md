@@ -149,9 +149,7 @@ The `RuleType` values are simply strings which are mapped to a `RuleHandler` int
 
 If you find that you are using a specific rule handler very frequently, you can define a `RuleType` value for it. Simply add a value to the `RuleType` enum and then map that enum value to the handler within the `ruleHandlers` variable in `rule.decorator.ts`.
 
-Let's go over the implementation details for each of these default rule types, and what they are doing within their rule handlers.
-
-> ℹ️ For most of the remainder of this article, we're going to talk about performing these actions against a "Production" type resource, however the same concepts apply to all types of resources.
+Let's go over the implementation details for each of these default rule types, and what they are doing within their rule handlers. For the remainder of this article, we're going to talk about performing these actions against a "Production" type resource, however the same concepts apply to all types of resources.
 
 ## Read One
 
@@ -166,34 +164,15 @@ If any of the above checks fail, `req.passed` is set to `false` and the rule han
 ## Read Many
 
 1. Checks the user has permission to read at least one field on at least one Production.
-2. Checks the user has permission to read all of the requested fields on at least one Production.
-3. Calls `next` and makes sure `req.passed` is not `false`.
-4. Checks the user has permission to read at least one field on the Production returned by `next`.
-5. Check the user has permission to read all of the requested fields on the Production returned by `next`.
+2. If sorting arguments were provided, checks the user has permission to sort by all of the fields they wish to sort by.
+3. If filtering arguments were provided, checks the user has permission to filter by all of the fields they wish to sort by.
+4. If a `cursor` pagination argument was provided, checks the user has permission to sort by the `id` field.
+5. Checks the user has permission to read all of the requested fields on at least one Production.
+6. Calls `next` and makes sure `req.passed` is not `false`.
+7. Checks the user has permission to read at least one field on all of the Productions returned by `next`.
+8. Check the user has permission to read all of the requested fields on all of the Productions returned by `next`.
 
-If any of the above checks fail, `req.passed` is set to `false` and the rule handler returns `null`. Otherwise, `req.passed` is set to `true` and the Production returned by `next` is returned. If the `defer` option is set, steps 1 and 2 are skipped.
-
-### Filtering
-
-In this case, steps 1 and 2 are exactly the same as steps 1 and 2 from the singular read case. After that, though, things change. Now that the user is able to filter the Productions included in the response, not only do they need permission to read the fields they actually requested, but they also need permission to read the fields which they are filtering by, even if those fields are not included in the actual response. 
-
-As an example, if the user wants to get all Productions which are live, they may provide a filter object such as `{ "live": { "equals": true } }`. However, in a GraphQL context, they may not request the "live" field to be included in the response. In fact, they probably won't: they can infer that for all the returned Productions, the "live" value would be true based on their filter, so they don't need to explicitly request it. In an HTTP context, this may not make as much sense, since the "live" value will likely be included in the response anyway. However, this is ultimately up to the method handler's implementation, so we must perform the check regardless.
-
-Step 3 is responsible for checking that the user is authorized to read the field(s) used to filter the response on at least one Production. You may think that it'd also make sense to make sure that the user can also read the field values used in the filter, however Glimpse's filtering system is a subset of [Prisma's filtering system](https://www.prisma.io/docs/concepts/components/prisma-client/filtering-and-sorting), which allows the user to not just filter based on equality, but also mathematical comparisons (<, >, <=, >=) and substring searching. We cannot easily check these permissions without a literal value, so it turns out in this case it is usually better to perform the value checks after the resolver/method handler has returned values (step 8).
-
-### Sorting
-
-For the same reasons as we listed above, when the user applies a filter, the user must also have permission to read the fields which they use to sort by. Sorting introduces an additional problem we didn't have with filtering, though; particularly when used in combination with pagination. Imagine you have three records in your database:
-
-```json
-[
-  {"name": "Production 1", "secret": 7, "public": true},
-  {"name": "Production 2", "secret": 8, "public": false},
-  {"name": "Production 3", "secret": 9, "public": true}
-]
-```
-
-And imagine the user has permission to read "name" on all Productions, but only "secret" on Productions which are public. If the user requests the field "name" and orders "secret" in descending order, this would normally throw a Forbidden error in step 9, when it's realized that the user doesn't have permission to read "secret" on Production 2. However, if the user uses pagination to request only one document at a time, they would only get a Forbidden error on the second page (i.e., when requesting Production 2). From this, they can infer that Production 2 must have a secret value between 7 and 9. If secret values are unique integers, then they are able to conclusively infer that Production 2 has a secret value of 8. To solve this issue, the user is not allowed to order by fields which they have any conditional permissions against.
+If any of the above checks fail, `req.passed` is set to `false` and the rule handler returns `null`. Otherwise, `req.passed` is set to `true` and the Production returned by `next` is returned. If the `defer` option is set, steps 1 and 5 are skipped and steps 2-4 are completed after `next` has been called. If the `strict` option is set, fields which the user doesn't have permission to read in step 9 are set to null, and execution continues. The returned value is the modified list of Productions. You can view the implementation [here](https://github.com/rpitv/glimpse-api/blob/master/src/casl/rule-handlers/readMany.ts).
 
 ## Create
 
