@@ -155,31 +155,23 @@ Let's go over the implementation details for each of these default rule types, a
 
 ## Read One
 
-Reading a single record from the database is perhaps the simplest action when it comes to authorizing a user.
+1. Checks the user has permission to read at least one field on at least one Production.
+2. Checks the user has permission to read all of the requested fields on at least one Production.
+3. Calls `next` and makes sure `req.passed` is not `false`.
+4. Checks the user has permission to read at least one field on the Production returned by `next`.
+5. Check the user has permission to read all of the requested fields on the Production returned by `next`.
 
-1. Check the user has permission to read at least one field on at least one Production.
-2. Check the user has permission to read all the requested fields on at least one Production.
-3. Get the Production from the database (done by the resolver).
-4. Check user has permission to read at least one field on this specific Production.
-5. Check the user has permission to read all the requested fields on this specific Production.
-
-Step 2 requires knowledge of which fields the user has requested. This is only possible in a GraphQL context, since the requested fields are supplied in the request body. For HTTP requests, step 2 is skipped. Step 5 will catch any authorization issues that step 2 would have otherwise caught, however as we stated before, database queries are expensive, and we want to avoid them.
-
-By the same token, "requested fields" in an HTTP context is going to be all of the fields within the object returned from the method handler in step 3. Unlike GraphQL, specific fields cannot be requested, and therefore all fields returned by the method handler will subsequently be returned to the user if their authorization checks pass.
+If any of the above checks fail, `req.passed` is set to `false` and the rule handler returns `null`. Otherwise, `req.passed` is set to `true` and the Production returned by `next` is returned. If the `defer` option is set, steps 1 and 2 are skipped. You can view the implementation [here](https://github.com/rpitv/glimpse-api/blob/master/src/casl/rule-handlers/readOne.ts).
 
 ## Read Many
 
-Reading multiple records in a single query is more complex than a single record. Not only do we now have to check each record within a returned array, but we also need to verify the user has permission to use any provided filter and sort inputs.
+1. Checks the user has permission to read at least one field on at least one Production.
+2. Checks the user has permission to read all of the requested fields on at least one Production.
+3. Calls `next` and makes sure `req.passed` is not `false`.
+4. Checks the user has permission to read at least one field on the Production returned by `next`.
+5. Check the user has permission to read all of the requested fields on the Production returned by `next`.
 
-1. Check the user has permission to read at least one field on at least one Production.
-2. Check the user has permission to read all the requested fields on at least one Production.
-3. Check the user has permission to read the fields used to filter the response for at least one Production.
-4. Check the user has permission to unconditionally read the fields used to order the Productions.
-5. Get the Productions from the database (done by the resolver).
-6. Check user has permission to read at least one field on each Production.
-7. Check the user has permission to read all the requested fields on each Production.
-8. Check the user has permission to read the filtered values on each Production.
-9. Check the user has permission to read the ordering values on each Production.
+If any of the above checks fail, `req.passed` is set to `false` and the rule handler returns `null`. Otherwise, `req.passed` is set to `true` and the Production returned by `next` is returned. If the `defer` option is set, steps 1 and 2 are skipped.
 
 ### Filtering
 
