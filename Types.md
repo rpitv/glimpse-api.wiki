@@ -22,13 +22,13 @@ As a final note, all of our classes may have the static readonly property `model
 
 The `type_name.resolver.ts` file is the place to define additional GraphQL resolvers beyond those automatically generated via `@Field` annotations. There are four types of resolvers you may want to define in these files:
 
-- [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) resolvers - These appear in the top-level Query/Mutation/Subscription scopes of GraphQL, and are the entry point for how a user typically will interact with any given type.
-- Virtual resolvers - These are resolvers within a data type that return a value which doesn't necessarily correspond to an actual value within the data type, or is a modified version of a value within the data type. 
+- **[CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) resolvers** - These appear in the top-level Query/Mutation/Subscription scopes of GraphQL, and are the entry point for how a user typically will interact with any given type.
+- **Virtual resolvers** - These are resolvers within a data type that return a value which doesn't necessarily correspond to an actual value within the data type, or is a modified version of a value within the data type. 
   - For example, in the `AuditLog` type, we do not expose the `newValue` and `oldValue` properties directly. Instead, we have a virtual `details` resolver which provides a higher-level description of the changes between the two values.
-- Relational resolvers - These are similar to virtual/custom resolvers, however they are specifically for a relationship connection between this type and another type. They are responsible purely for taking an object ID and returning the object which corresponds to that ID.
+- **Relational resolvers** - These are similar to virtual/custom resolvers, however they are specifically for a relationship connection between this type and another type. They are responsible purely for taking an object ID and returning the object which corresponds to that ID.
   - For example, in the Production type, the field `categoryId` is the ID of the Category which the Production belongs to. A relational `category` resolver exists which returns the Category with the corresponding ID.
   - Going the other way, in the Category resolver file, there is a `productions` resolver which returns all Productions which have the given Category as their Category.
-- Unique/custom resolvers - These are top-level Query/Mutation/Subscription resolvers which are not CRUD resolvers. They perform some action which is closely related to the type that the current file is for.
+- **Unique/custom resolvers** - These are top-level Query/Mutation/Subscription resolvers which are not CRUD resolvers. They perform some action which is closely related to the type that the current file is for.
   - For example, the `self` resolver within the User resolver file will return the User object that belongs to the currently logged-in user. If the user isn't logged in, it returns null.
 
 # Input Types
