@@ -1,0 +1,1 @@
+When you first spin up your Glimpse API containers, the database is going to be empty. With no permissions and no users, you will not be able to do anything with the API. You need to bootstrap your database with some initial data to make the project usable.
