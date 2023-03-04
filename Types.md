@@ -31,4 +31,6 @@ The `type_name.resolver.ts` file is the place to define additional GraphQL resol
 - **Unique/custom resolvers** - These are top-level Query/Mutation/Subscription resolvers which are not CRUD resolvers. They perform some action which is closely related to the type that the current file is for.
   - For example, the `self` resolver within the User resolver file will return the User object that belongs to the currently logged-in user. If the user isn't logged in, it returns null.
 
+All of these resolvers are defined within a class which is annotated with the type that those resolvers correspond to (e.g. `@Resolver(() => User)`). Each resolver method in the class is then annotated with what type of resolver it is: either `@Query`, `@Mutation`, or `@Subscription` for top-level resolvers, or `@ResolveField` for resolvers within the type defined in the `@Resolver` annotation. Top-level resolvers do not have to be in the resolver file that corresponds to their return type, however this is typically what makes most sense for the developer experience.
+
 # Input Types
