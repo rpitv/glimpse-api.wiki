@@ -58,3 +58,8 @@ Since our input classes extend their normal entity types, the `class-validator` 
 
 ## Filter and Sort
 
+When users call the `readManyX` and `countX` resolvers, they generally have the option to pass in filter and sorting arguments. We don't want to allow users to sort or filter by just any field (for example, passwords), so we need to define what fields our users are allowed to sort/filter by. Additionally, different types are going to be sortable and filterable in different ways (e.g. you can compare whether one number is greater than another, but that doesn't make sense for booleans). So, we need to also define _how_ users are able to sort fields, based on what type they are.
+
+Glimpse has a bunch of predefined comparison input types within the `src/gql` folder. There exists a file and class for numbers, strings, booleans, and Dates. Glimpse does not currently support sorting or filtering by any other data type, however this should be all you need for 99% of cases. These types are modeled after the [Prisma filtering operators](https://www.prisma.io/docs/reference/api-reference/prisma-client-reference#filter-conditions-and-operators), allowing us to essentially pass the user's input directly into Prisma.
+
+> ℹ️ `readManyX` resolvers also usually support pagination. Pagination is type-agnostic, and therefore it's input type is defined within the `src/gql` folder.
