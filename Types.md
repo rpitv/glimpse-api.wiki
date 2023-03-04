@@ -17,3 +17,7 @@ In addition to the `@Field` annotation, you probably also want to use annotation
 Most of our types are based on a type found within the database, and therefore we often extend Prisma's generated model of the type to allow for easy integration with Prisma. This is not required, and if your type is not stored within the database, then your class does not have to extend anything.
 
 As a final note, all of our classes may have the static readonly property `modelName`, which is equal to their subject name within CASL. This is only necessary if for some reason you'd like the CASL subject name to differ from the actual class name. Otherwise, the class name itself is used as a fallback.
+
+# Resolver Definition
+
+# Input Types
