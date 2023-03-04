@@ -47,3 +47,9 @@ The folder for each type should also contain a `dto` folder which includes all o
 - `update-type_name.input.ts`
 
 These four files define various input types that are included in the generated GraphQL schema, and those types may be used within the `type_name.resolver.ts` files.
+
+Generally, your create and update input types are going to heavily correlate with the actual entity type. NestJS's GraphQL integration provides some useful utilities to extend your GraphQL types into other types, including input types. Check out the [Mapped types](https://docs.nestjs.com/graphql/mapped-types) page in the NestJS manual for more information, however for the purpose of this article, you can think of it as a GraphQL equivalent of the `extends` keyword in TypeScript.
+
+Since our input classes extend their normal entity types, the `class-validator` annotations carry over as well. Thus, in our `createX` and `updateX` CRUD resolvers, we can call on the `class-validator` to validate the inputs and make sure they match the requirements we set. If you add additional fields to your input types, you can and should annotate those with the relevant `class-validator` annotations as well.
+
+> ℹ️ You may recall that all of our properties have to be nullable for the [non-strict permissions feature](https://github.com/rpitv/glimpse-api/wiki/Authorization#read-many). If you want to ensure that the user's inputs are non-null, you can use the `@IsNotEmpty()` annotation from `class-validator`.
