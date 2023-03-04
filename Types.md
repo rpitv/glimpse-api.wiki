@@ -76,9 +76,29 @@ export class FilterImageInput {
 }
 ```
 
-
 ## Sorting
 
-Similar to filtering, 
+> ℹ️ We use ordering and sorting synonymously in Glimpse. The inputs were originally called `order` to match the SQL keyword `ORDER`, however we've since shifted to try to match the Prisma terminology, which uses "sort".
 
-> ℹ️ `readManyX` resolvers also usually support pagination. Pagination is type-agnostic, and therefore it's input type is defined within the `src/gql` folder.
+Similar to filtering, we don't want to allow our users to sort by just any field. Your sorting definition file should be pretty simple: an enum definition defining which fields are sortable, and then a two-property object which defines which field to sort by and which direction to sort it in. In the end, your file may look something like this.
+
+```ts
+enum ImageOrderableFields {
+    id = "id",
+    name = "name"
+}
+
+registerEnumType(ImageOrderableFields, {
+    name: "ImageOrderableFields"
+});
+
+@InputType()
+export class OrderImageInput {
+    field: ImageOrderableFields;
+    direction: OrderDirection;
+}
+```
+
+## Pagination
+
+`readManyX` resolvers also usually support pagination. Pagination is type-agnostic, and therefore it's input type is defined within the `src/gql` folder.
