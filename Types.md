@@ -13,3 +13,7 @@ In the `type_name.entity.ts` file, your exported class must be annotated with `@
 > ℹ️ All fields within our GraphQL schema are nullable, even if they are not nullable within the database. This lets us selectively return properties based on a user's permissions, and simply return `null` if the user doesn't have permission for a field, rather than throwing an error.
 
 In addition to the `@Field` annotation, you probably also want to use annotations from the `class-validator` package. This is an easy way to validate a user's input. Read the [Input Types](https://github.com/rpitv/glimpse-api/wiki/Types#Input-Types) section for more information.
+
+Most of our types are based on a type found within the database, and therefore we often extend Prisma's generated model of the type to allow for easy integration with Prisma. This is not required, and if your type is not stored within the database, then your class does not have to extend anything.
+
+As a final note, all of our classes may have the static readonly property `modelName`, which is equal to their subject name within CASL. This is only necessary if for some reason you'd like the CASL subject name to differ from the actual class name. Otherwise, the class name itself is used as a fallback.
