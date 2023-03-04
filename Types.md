@@ -36,3 +36,14 @@ The `type_name.resolver.ts` file is the place to define additional GraphQL resol
 All of these resolvers are defined within a class which is annotated with the type that those resolvers correspond to (e.g. `@Resolver(() => User)`). Each resolver method in the class is then annotated with what type of resolver it is: either `@Query`, `@Mutation`, or `@Subscription` for top-level resolvers, or `@ResolveField` for resolvers within the type defined in the `@Resolver` annotation. Top-level resolvers do not have to be in the resolver file that corresponds to their return type, however this is typically what makes most sense for the developer experience.
 
 # Input Types
+
+The types we output to the user is only one half of the equation. We also need to define how the user inputs data into the API for creating/updating objects. This is done through input types (also called DTOs).
+
+The folder for each type should also contain a `dto` folder which includes all of the input type information. Typically, this will be four files:
+
+- `create-type_name.input.ts`
+- `filter-type_name.input.ts`
+- `order-type_name.input.ts`
+- `update-type_name.input.ts`
+
+These four files define various input types that are included in the generated GraphQL schema, and those types may be used within the `type_name.resolver.ts` files.
