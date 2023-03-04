@@ -56,10 +56,29 @@ Since our input classes extend their normal entity types, the `class-validator` 
 
 > ℹ️ You may recall that all of our properties have to be nullable for the [non-strict permissions feature](https://github.com/rpitv/glimpse-api/wiki/Authorization#read-many). If you want to ensure that the user's inputs are non-null, you can use the `@IsNotEmpty()` annotation from `class-validator`.
 
-## Filter and Sort
+## Filtering
 
-When users call the `readManyX` and `countX` resolvers, they generally have the option to pass in filter and sorting arguments. We don't want to allow users to sort or filter by just any field (for example, passwords), so we need to define what fields our users are allowed to sort/filter by. Additionally, different types are going to be sortable and filterable in different ways (e.g. you can compare whether one number is greater than another, but that doesn't make sense for booleans). So, we need to also define _how_ users are able to sort fields, based on what type they are.
+When users call the `readManyX` and `countX` resolvers, they generally have the option to pass in filter arguments. We don't want to allow users to filter by just any field (for example, passwords), so we need to define what fields our users are allowed to filter by. Additionally, different types are going to be filterable in different ways (e.g. you can compare whether one number is greater than another, but that doesn't make sense for booleans). So, we need to also define _how_ users are able to filter fields, based on what type they are.
 
 Glimpse has a bunch of predefined comparison input types within the `src/gql` folder. There exists a file and class for numbers, strings, booleans, and Dates. Glimpse does not currently support sorting or filtering by any other data type, however this should be all you need for 99% of cases. These types are modeled after the [Prisma filtering operators](https://www.prisma.io/docs/reference/api-reference/prisma-client-reference#filter-conditions-and-operators), allowing us to essentially pass the user's input directly into Prisma.
+
+Within your filter input class, you will want to define each property that the user is able to filter by, as well as what type that property is. You can also allow conjoining of multiple filters via `AND`, `OR`, or `NOT` keywords. In the end, your class may look something like this.
+
+```ts
+@InputType()
+export class FilterImageInput {
+    id?: NumberComparisonInput;
+    name?: StringComparisonInput;
+
+    AND?: FilterImageInput[];
+    OR?: FilterImageInput[];
+    NOT?: FilterImageInput;
+}
+```
+
+
+## Sorting
+
+Similar to filtering, 
 
 > ℹ️ `readManyX` resolvers also usually support pagination. Pagination is type-agnostic, and therefore it's input type is defined within the `src/gql` folder.
