@@ -12,5 +12,6 @@
 * **[Authorization](https://github.com/rpitv/glimpse-api/wiki/Authorization)**
 * **[Types](https://github.com/rpitv/glimpse-api/wiki/Types)**
   * **[Input Types](https://github.com/rpitv/glimpse-api/wiki/Types#input-types)**
+* **[Rate Limiting](https://github.com/rpitv/glimpse-api/wiki/Rate-Limiting)**
 * **[Bootstrapping](https://github.com/rpitv/glimpse-api/wiki/Bootstrapping)**
 * **[Deployment](https://github.com/rpitv/glimpse-api/wiki/Deployment)**
