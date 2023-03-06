@@ -1,1 +1,17 @@
 An important part of any API is making sure that users are not able to bombard the server with requests, effectively initiating a [https://en.wikipedia.org/wiki/Denial-of-service_attack](denial-of-service attack) by hogging server resources. In a typical RESTful API, this is usually accomplished via [rate limiting](https://en.wikipedia.org/wiki/Rate_limiting): the user is only permitted to send a certain number of requests within an allotted amount of time. In GraphQL APIs, this is not as effective, since users are able to request as much data as they'd like within a single GraphQL request. Therefore, in the GraphQL world, rate limiting is usually accompanied by query complexity analysis.
+
+> ℹ️ NestJS has documentation on complexity analysis available [here](https://docs.nestjs.com/graphql/complexity).
+
+# Basics
+
+When a GraphQL request comes in, we're able to analyze the request AST to see what properties have been requested, and therefore, what resolvers will be called. Each resolver can then be assigned a complexity value. The complexity values of all requested resolvers are added up, and if they are above the set complexity limit, the request is denied before any resolvers have actually been called. 
+
+> ℹ️ There are multiple ways you could add pre-resolver calculations like this, however we use an Apollo plugin.
+
+# Functions and Estimators
+
+A lot of the time your resolvers are not going to have a static complexity. Instead, the complexity is going to vary based on the arguments passed in by the user. For example, a request with a Pagination input asking for 500 items is going to use more bandwidth than a request asking for only five items. Similarly, a request sorting by a field that is indexed in your database is going to use less compute power than a request sorting by a field that is indexed. Instead of assigning a static complexity value to your resolver, you can assign an estimator function instead. The estimator can use the resolver arguments to calculate a complexity value.
+
+> ℹ️ A perfect complexity estimator would directly correlate with the amount of compute power and bandwidth used; however, this can be unrealistic implementation-wise.
+
+Glimpse comes with a number of built-in complexity estimators available within [`/src/gql/gql-complexity.plugin.ts`](https://github.com/rpitv/glimpse-api/blob/master/src/gql/gql-complexity.plugin.ts).
