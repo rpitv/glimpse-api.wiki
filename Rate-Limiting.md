@@ -41,7 +41,7 @@ export type ComplexityEstimatorArgs = {
 };
 ```
 
-# Dynamic Complexity Limit
+# Credits
 
 We can combine the concepts of rate limiting and query complexities to make sure our users are not overloading the API with requests. One way to do this would be to simply implement both methods independently: for example, users may only send 60 requests a minute and each one has a complexity cap of 500. However, a better solution would arguably be to have a stateful complexity cap for each user which persists across requests and is periodically reset. 
 
