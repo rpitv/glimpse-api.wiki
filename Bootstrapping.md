@@ -28,7 +28,7 @@ If you do not want to use the CLI, you can bootstrap the database yourself by ma
 - VS Code: [PostgreSQL Plugin](https://marketplace.visualstudio.com/items?itemName=ckolkman.vscode-postgres)
 - Webstorm/JetBrains: [DataGrip](https://www.jetbrains.com/datagrip/) or [Database Tools Plugin](https://plugins.jetbrains.com/plugin/10925-database-tools-and-sql-for-webstorm)
 
-> ℹ️ If your database is running in Docker, your container will likely have a `psql` command available within it. The following command should work with the default `docker-compose.yml` file we have provided: `docker exec -it <CONTAINER_NAME> psql -U postgres`
+> ℹ️ If your database is running in Docker, your container will likely have a `psql` client available within it. The following command should work with the default `docker-compose.yml` file we have provided: `docker exec -it <CONTAINER_NAME> psql -U postgres`
 
 Once you have a client and are connected to your database, here are the steps you'll want to take:
 
