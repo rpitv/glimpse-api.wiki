@@ -102,3 +102,7 @@ export class OrderImageInput {
 ## Pagination
 
 `readManyX` resolvers also usually support pagination. Pagination is type-agnostic, and therefore it's input type is defined within the `src/gql` folder.
+
+# `Stream` type
+
+Currently, the `Stream` type is the only type within the API that does not correspond to a Prisma type. Streams are a way to forward a data stream from one RTMP host to another. This is controlled by the `glimpse-video` and `glimpse-video-control` Docker containers, available at [rpitv/glimpse-video](https://github.com/rpitv/glimpse-video). Data is transmitted between the `glimpse-video-control` container and the API via a RabbitMQ server. The `Stream` type and its implementation is very messy and was thrown together as fast as possible. It direly needs a rewrite and could use additional features. See [#78](https://github.com/rpitv/glimpse-api/issues/78) for some more context.
