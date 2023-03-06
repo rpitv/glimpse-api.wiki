@@ -100,8 +100,20 @@ Passwords are hashed with argon2id. So long as you use the argon2id hashing algo
     ```sql
     INSERT INTO "users" ("username", "mail", "password") VALUES ('username', 'user@example.com', '$argon2id$v=19$m=32768,t=4,p=1$aG94aXYxdTlkZjAwMDAwMA$AfzQGvPM8X/9S7f5C5WPqw');
     ```
-4. You can now close your database client. Start the API and navigate to the GraphQL playground. If the playground isn't running, open your preferred HTTP request client (e.g. cURL, Postman).
-5. You can now create the necessary groups, users, permissions, etc. for your use-case via the GraphQL API, so long as you're logged into your account.
+4. Add your User to the "Admin" group.
+    ```sql
+    INSERT INTO "user_groups" ("user", "group") VALUES (1, 3);
+    ```
+5. You can now close your database client. Start the API and navigate to the GraphQL playground. If the playground isn't running, open your preferred HTTP request client (e.g. cURL, Postman).
+6. Log into the API. This will respond with a session cookie which you must include in subsequent requests. This is done automatically for you if the playground is running and configured correctly. If you don't get a session cookie, check if the `HTTPS` config variable is set and whether you're sending your requests to an HTTPS server.
+    ```gql
+    mutation {
+      loginLocal(username: "username", password: "password") {
+        id
+      }
+    }
+    ```
+7. You can now create the necessary groups, users, permissions, etc. for your use-case via the GraphQL API, so long as you're logged into your account.
 
 ### Login via Discord
 
@@ -119,5 +131,9 @@ If you have "Login with Discord" setup, you can bypass using passwords altogethe
     ```sql
     INSERT INTO "users" ("username", "mail", "discord") VALUES ('username', 'user@example.com', '255781419387846657');
     ```
-4. You can now close your database client. Start the API and then log into it via Discord OAuth at `/auth/discord`. This will likely be easiest through the user interface in your browser. Read the [Authentication](https://github.com/rpitv/glimpse-api/wiki/Authentication#oauth-discord) article for more information.
-5. You can now create the necessary groups, users, permissions, etc. for your use-case via the GraphQL API, so long as you're logged into your account.
+4. Add your User to the "Admin" group.
+    ```sql
+    INSERT INTO "user_groups" ("user", "group") VALUES (1, 3);
+    ```
+5. You can now close your database client. Start the API and then log into it via Discord OAuth at `/auth/discord`. This will likely be easiest through the user interface in your browser. Read the [Authentication](https://github.com/rpitv/glimpse-api/wiki/Authentication#oauth-discord) article for more information.
+6. You can now create the necessary groups, users, permissions, etc. for your use-case via the GraphQL API, so long as you're logged into your account.
