@@ -142,12 +142,12 @@ If you have "Login with Discord" setup, you can bypass using passwords altogethe
 
 ## Pros
 
-- Database is bootstrapped for you with some initial groups, permissions, and a user account with just two commands.
-- If not using Docker, the command works out-of-the-box.
-- You can generate an admin account with a password.
+- No external tools are strictly required. All you need is your database and API container(s).
+- Since you're interacting directly with the database, you can create whatever you want just via your database client.
+- You do not necessarily have to expose your database to external traffic.
 
 ## Cons
 
-- If using Docker, you must clone this repository locally and set up your `.env` file with the `DATABASE_URL` property set.
-- You must expose your database port to the CLI client machine (temporarily) to use the CLI.
-- You can only create one account via the CLI (although more can be created with the GraphQL API afterwards).
+- More steps are required.
+- Some knowledge about the internal database structure, PostgreSQL, and SQL and GraphQL syntax may be helpful.
+- An initial set of permissions is not generated for you.
