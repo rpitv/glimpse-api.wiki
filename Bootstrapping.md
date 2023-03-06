@@ -36,7 +36,7 @@ Once you have a client and are connected to your database, here are the steps yo
     ```
 2. Create a "manage all" permission for the "Guest" and "Admin" groups. The Guest group's permission is temporary and lets us generate an account with a password via the API.
     ```sql
-    INSERT INTO "group_permissions" ("group", "action", "subject") VALUES (1, 'manage', '{"all"}');
+    INSERT INTO "group_permissions" ("group", "action", "subject") VALUES (1, 'manage', '{"all"}'), (3, 'manage', '{"all"}');
     ```
 3. You can now close your database client. Start the API and navigate to the GraphQL playground. If the playground isn't running, open your preferred HTTP request client (e.g. cURL, Postman).
 4. Send a GraphQL request to create a new User account with a password.
@@ -79,3 +79,45 @@ Once you have a client and are connected to your database, here are the steps yo
     }
     ```
 8. You can now create the necessary groups, users, permissions, etc. for your use-case via the GraphQL API, so long as you're logged into your account.
+
+## Alternative Methods
+
+Granting "manage all" permissions to the Guest account may not be ideal depending on your scenario. Here are some alternatives.
+
+### Generate a Password Externally
+
+Passwords are hashed with argon2id. So long as you use the argon2id hashing algorithm (and ideally use the same parameters), you can hash your password on a third-party website (e.g. https://www.coderstool.com/argon2-hash-generator) and then insert it manually.
+
+1. Create Groups called "Guest", "Member", and "Admin" within the `groups` table.
+    ```sql
+    INSERT INTO "groups" ("name") VALUES ('Guest'), ('Member'), ('Admin');
+    ```
+2. Create a "manage all" permission for the "Admin" group.
+    ```sql
+    INSERT INTO "group_permissions" ("group", "action", "subject") VALUES (3, 'manage', '{"all"}');
+    ```
+3. Create a new User with your hashed password
+    ```sql
+    INSERT INTO "users" ("username", "mail", "password") VALUES ('username', 'user@example.com', '$argon2id$v=19$m=32768,t=4,p=1$aG94aXYxdTlkZjAwMDAwMA$AfzQGvPM8X/9S7f5C5WPqw');
+    ```
+4. You can now close your database client. Start the API and navigate to the GraphQL playground. If the playground isn't running, open your preferred HTTP request client (e.g. cURL, Postman).
+5. You can now create the necessary groups, users, permissions, etc. for your use-case via the GraphQL API, so long as you're logged into your account.
+
+### Login via Discord
+
+If you have "Login with Discord" setup, you can bypass using passwords altogether. This will require you to have your Discord app set up correctly, and may require you to log in through the [UI](https://github.com/rpitv/glimpse-ui).
+
+1. Create Groups called "Guest", "Member", and "Admin" within the `groups` table.
+    ```sql
+    INSERT INTO "groups" ("name") VALUES ('Guest'), ('Member'), ('Admin');
+    ```
+2. Create a "manage all" permission for the "Admin" group.
+    ```sql
+    INSERT INTO "group_permissions" ("group", "action", "subject") VALUES (3, 'manage', '{"all"}');
+    ```
+3. Create a new User with your [Discord account ID](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID-)
+    ```sql
+    INSERT INTO "users" ("username", "mail", "discord") VALUES ('username', 'user@example.com', '255781419387846657');
+    ```
+4. You can now close your database client. Start the API and then log into it via Discord OAuth at `/auth/discord`. This will likely be easiest through the user interface in your browser. Read the [Authentication](https://github.com/rpitv/glimpse-api/wiki/Authentication#oauth-discord) article for more information.
+5. You can now create the necessary groups, users, permissions, etc. for your use-case via the GraphQL API, so long as you're logged into your account.
