@@ -14,7 +14,7 @@ Here are the steps.
 3. Install dependencies: `npm install`
 4. Copy the sample `.env` file: `cp .env.sample .env`
 5. Edit your `.env` file to contain the proper `DATABASE_URL` URI.
-6. Run `npm run cli`
+6. Start the CLI: `npm run cli`
 7. Run the commands `groups` and `user` in the CLI and follow any prompted steps.
 
 Here is a preview:
