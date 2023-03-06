@@ -14,4 +14,29 @@ A lot of the time your resolvers are not going to have a static complexity. Inst
 
 > ℹ️ A perfect complexity estimator would directly correlate with the amount of compute power and bandwidth used; however, this can be unrealistic implementation-wise.
 
-Glimpse comes with a number of built-in complexity estimators available within [`/src/gql/gql-complexity.plugin.ts`](https://github.com/rpitv/glimpse-api/blob/master/src/gql/gql-complexity.plugin.ts).
+Glimpse comes with a number of built-in complexity estimators available within [`/src/gql/gql-complexity.plugin.ts`](https://github.com/rpitv/glimpse-api/blob/master/src/gql/gql-complexity.plugin.ts). There is a built-in estimator available for every [RuleType](https://github.com/rpitv/glimpse-api/wiki/Authorization#rule-types). These complexity estimators are applied within the GraphQL decorator's options on the resolver. For example:
+
+```ts
+@Mutation(() => Vote, { complexity: Complexities.Update })
+```
+
+If you want to provide your own estimator implementation, you can do so:
+
+```ts
+function customEstimator(options: ComplexityEstimatorArgs): number {
+    return 10 + options.childComplexity;
+}
+```
+
+The [`ComplexityEstimatorArgs`](https://github.com/slicknode/graphql-query-complexity/blob/fa1f9d54841593fad1481101adc1025fa8bbd1dd/src/QueryComplexity.ts#L40-L47) definition is available in the [`graphql-query-complexity`](https://www.npmjs.com/package/graphql-query-complexity) package respository:
+
+```ts
+export type ComplexityEstimatorArgs = {
+  type: GraphQLCompositeType;
+  field: GraphQLField<any, any>;
+  node: FieldNode;
+  args: { [key: string]: any };
+  childComplexity: number;
+  context?: Record<string, any>;
+};
+```
