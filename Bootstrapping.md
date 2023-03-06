@@ -28,6 +28,8 @@ If you do not want to use the CLI, you can bootstrap the database yourself by ma
 - VS Code: [PostgreSQL Plugin](https://marketplace.visualstudio.com/items?itemName=ckolkman.vscode-postgres)
 - Webstorm/JetBrains: [DataGrip](https://www.jetbrains.com/datagrip/) or [Database Tools Plugin](https://plugins.jetbrains.com/plugin/10925-database-tools-and-sql-for-webstorm)
 
+> ℹ️ If your database is running in Docker, your container will likely have a `psql` command available within it. The following command should work with the default `docker-compose.yml` file we have provided: `docker exec -it <CONTAINER_NAME> psql -U postgres`
+
 Once you have a client and are connected to your database, here are the steps you'll want to take:
 
 1. Create Groups called "Guest", "Member", and "Admin" within the `groups` table.
@@ -137,3 +139,15 @@ If you have "Login with Discord" setup, you can bypass using passwords altogethe
     ```
 5. You can now close your database client. Start the API and then log into it via Discord OAuth at `/auth/discord`. This will likely be easiest through the user interface in your browser. Read the [Authentication](https://github.com/rpitv/glimpse-api/wiki/Authentication#oauth-discord) article for more information.
 6. You can now create the necessary groups, users, permissions, etc. for your use-case via the GraphQL API, so long as you're logged into your account.
+
+## Pros
+
+- Database is bootstrapped for you with some initial groups, permissions, and a user account with just two commands.
+- If not using Docker, the command works out-of-the-box.
+- You can generate an admin account with a password.
+
+## Cons
+
+- If using Docker, you must clone this repository locally and set up your `.env` file with the `DATABASE_URL` property set.
+- You must expose your database port to the CLI client machine (temporarily) to use the CLI.
+- You can only create one account via the CLI (although more can be created with the GraphQL API afterwards).
