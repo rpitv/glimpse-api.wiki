@@ -47,6 +47,8 @@ We can combine the concepts of rate limiting and query complexities to make sure
 
 To match the previous example, we could have a a query complexity cap of 30,000 (60 * 500) and then reset that cap every 60 seconds. This would let users spend their 30,000 "credits" however they want within the 60 second interval, and then after 60 seconds, their credits are reset back to 30,000. Users could choose to spend all 30,000 credits in a single request, or they could spend 30 credits across 1,000 different requests.
 
+> ⚠️ Credits in this context are not to be confused with the database type "Credit".
+
 The number of credits each user has can be determined based on a number of factors: their originating IP, whether they're logged in, what group(s) they're in, etc. Regardless, your average user on the [UI](https://github.com/rpitv/glimpse-ui) should not run into rate limits if they are using the application in a typical way. Therefore, coordination is required with those working on the UI when determining the maximum number of credits. 
 
 [This is all still an open issue.](https://github.com/rpitv/glimpse-api/issues/72)
