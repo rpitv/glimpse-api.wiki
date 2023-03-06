@@ -1,3 +1,4 @@
+
 When you first spin up the Glimpse API, the database is going to be empty. With no permissions and no users, you will not be able to do anything with the API. You need to bootstrap your database with some initial data to make the project usable. There are a number of ways you can do this.
 
 > ℹ️ This article assumes you have already generated your database schema. If not, read the [Prisma Migrate](https://github.com/rpitv/glimpse-api/wiki/Database#prisma-migrate) section.
@@ -27,4 +28,54 @@ If you do not want to use the CLI, you can bootstrap the database yourself by ma
 - VS Code: [PostgreSQL Plugin](https://marketplace.visualstudio.com/items?itemName=ckolkman.vscode-postgres)
 - Webstorm/JetBrains: [DataGrip](https://www.jetbrains.com/datagrip/) or [Database Tools Plugin](https://plugins.jetbrains.com/plugin/10925-database-tools-and-sql-for-webstorm)
 
-1. Create a Group called "Guest" within the `groups` table.
+Once you have a client and are connected to your database, here are the steps you'll want to take:
+
+1. Create Groups called "Guest", "Member", and "Admin" within the `groups` table.
+    ```sql
+    INSERT INTO "groups" ("name") VALUES ('Guest'), ('Member'), ('Admin');
+    ```
+2. Create a "manage all" permission for the "Guest" and "Admin" groups. The Guest group's permission is temporary and lets us generate an account with a password via the API.
+    ```sql
+    INSERT INTO "group_permissions" ("group", "action", "subject") VALUES (1, 'manage', '{"all"}');
+    ```
+3. You can now close your database client. Start the API and navigate to the GraphQL playground. If the playground isn't running, open your preferred HTTP request client (e.g. cURL, Postman).
+4. Send a GraphQL request to create a new User account with a password.
+    ```gql
+    mutation {
+      createUser(input:{
+        username: "username",
+        mail: "user@example.com",
+        password: "password"
+      }) {
+        id
+      }
+    }
+     ```
+5. Add your new user to the Admin group.
+    ```gql
+    mutation {
+      createUserGroup(input:{
+        userId: 1,
+        groupId: 3
+      }) {
+        id
+      }
+    }
+     ```
+6. Log into the API. This will respond with a session cookie which you must include in subsequent requests. This is done automatically for you if the playground is running and configured correctly. If you don't get a session cookie, check if the `HTTPS` config variable is set and whether you're sending your requests to an HTTPS server.
+    ```gql
+    mutation {
+      loginLocal(username: "username", password: "password") {
+        id
+      }
+    }
+    ```
+7. Delete the Guest permission that was granting "manage all" access.
+    ```gql
+    mutation {
+      deleteGroupPermission(id:1) {
+        id
+      }
+    }
+    ```
+8. You can now create the necessary groups, users, permissions, etc. for your use-case via the GraphQL API, so long as you're logged into your account.
