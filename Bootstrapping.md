@@ -5,9 +5,21 @@ When you first spin up the Glimpse API, the database is going to be empty. With 
 
 # CLI
 
-The API repository comes with a CLI which you can run via `npm run cli`. This CLI will help you in quickly bootstrapping your database with just a couple commands and is the recommended way to get started (particularly for development). Here is a preview of how to do so:
+The API repository comes with a CLI which you can run via `npm run cli`. This CLI will help you in quickly bootstrapping your database with just a couple commands and is the recommended way to get started (particularly for development).
 
-<img src="https://github.com/rpitv/glimpse-api/blob/master/cli-demo.gif" width="637" alt="Demo of the CLI">\
+Here are the steps.
+
+1. Clone this repository: `git clone https://github.com/rpitv/glimpse-api.git`
+2. Enter the repository directory: `cd glimpse-api`
+3. Install dependencies: `npm install`
+4. Copy the sample `.env` file: `cp .env.sample .env`
+5. Edit your `.env` file to contain the proper `DATABASE_URL` URI.
+6. Run `npm run cli`
+7. Run the commands `groups` and `user` in the CLI and follow any prompted steps.
+
+Here is a preview:
+
+<img src="https://github.com/rpitv/glimpse-api/blob/master/cli-demo.gif" width="637" alt="Demo of the CLI">
 
 ## Pros
 
@@ -148,6 +160,6 @@ If you have "Login with Discord" setup, you can bypass using passwords altogethe
 
 ## Cons
 
-- More steps are required.
+- Will likely take longer to setup.
 - Some knowledge about the internal database structure, PostgreSQL, and SQL and GraphQL syntax may be helpful.
 - An initial set of permissions is not generated for you.
