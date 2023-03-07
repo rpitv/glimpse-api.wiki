@@ -59,3 +59,5 @@ Images will only be built/pulled if they are not already available. To rebuild/p
 ```shell
 docker compose up --build --pull=always # Builds local Docker files and pulls the latest Docker images
 ```
+
+> ℹ️ The `--detach` (shorthand `-d`) flag will start the Docker containers in the background
