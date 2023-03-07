@@ -61,3 +61,7 @@ docker compose up --build --pull=always # Builds local Docker files and pulls th
 ```
 
 > ℹ️ The `--detach` (shorthand `-d`) flag will start the Docker containers in the background
+
+## Running with the UI
+
+This project is not particularly designed to run on it's own. Instead, it should be run behind a reverse proxy which is also serving the UI ([rpitv/glimpse-ui](https://github.com/rpitv/glimpse-ui)). Therefore, in production, you do not need to expose any Docker container ports besides your UI container, if set up properly.
