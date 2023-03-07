@@ -64,4 +64,6 @@ docker compose up --build --pull=always # Builds local Docker files and pulls th
 
 ## Running with the UI
 
-This project is not particularly designed to run on it's own. Instead, it should be run behind a reverse proxy which is also serving the UI ([rpitv/glimpse-ui](https://github.com/rpitv/glimpse-ui)). Therefore, in production, you do not need to expose any Docker container ports besides your UI container, if set up properly. Your PostgreSQL, Redis, and RabbitMQ ports should not be exposed, as it could pose a security risk.
+This project is not particularly designed to run on it's own. Instead, it should be run behind a reverse proxy which is also serving the UI ([rpitv/glimpse-ui](https://github.com/rpitv/glimpse-ui)). Therefore, in production, you do not need to expose any Docker container ports besides your UI container, if set up properly. 
+
+> ⚠️ Your PostgreSQL, Redis, and RabbitMQ ports should never be exposed (except when bootstrapping), as it could become a security risk.
