@@ -20,3 +20,7 @@ When we talk about deployment in this article, there's really two major steps we
 These workflows are defined within the [`/.github/workflows`](https://github.com/rpitv/glimpse-api/tree/master/.github/workflows) directory.
 
 > ❗ This is not all implemented yet. See issue [#73](https://github.com/rpitv/glimpse-api/issues/73)
+
+# Building Locally
+
+The project can be built locally via the `npm run build` command. This will build the Nest project and put the entry point at `/dist/src/main.js`. After building, you can run the project with `npm run start:prod` (or simply `node dist/src/main`).
