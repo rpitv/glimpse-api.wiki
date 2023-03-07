@@ -7,19 +7,6 @@ When you first spin up the Glimpse API, the database is going to be empty. With 
 
 The API repository comes with a CLI which you can run via `npm run cli`. This CLI will help you in quickly bootstrapping your database with just a couple commands and is the recommended way to get started (particularly for development).
 
-Here are the steps.
-
-1. Clone this repository: `git clone https://github.com/rpitv/glimpse-api.git`
-2. Enter the repository directory: `cd glimpse-api`
-3. Install dependencies: `npm install`
-4. Copy the sample `.env` file: `cp .env.sample .env`
-5. Edit your `.env` file to contain the proper `DATABASE_URL` URI.
-6. Start the CLI: `npm run cli`
-7. Run the commands `groups` and `user` in the CLI and follow any prompted steps.
-
-Here is a preview:
-
-<img src="https://github.com/rpitv/glimpse-api/blob/master/cli-demo.gif" width="637" alt="Demo of the CLI">
 
 ## Pros
 
@@ -33,6 +20,20 @@ Here is a preview:
 - You must expose your database port to the CLI client machine (temporarily) to use the CLI.
 - You can only create one account via the CLI (although more can be created with the GraphQL API afterwards).
 
+## Steps
+
+1. Clone this repository: `git clone https://github.com/rpitv/glimpse-api.git`
+2. Enter the repository directory: `cd glimpse-api`
+3. Install dependencies: `npm install`
+4. Copy the sample `.env` file: `cp .env.sample .env`
+5. Edit your `.env` file to contain the proper `DATABASE_URL` URI.
+6. Start the CLI: `npm run cli`
+7. Run the commands `groups` and `user` in the CLI and follow any prompted steps.
+
+Here is a preview:
+
+<img src="https://github.com/rpitv/glimpse-api/blob/master/cli-demo.gif" width="637" alt="Demo of the CLI">
+
 # Manual
 
 If you do not want to use the CLI, you can bootstrap the database yourself by manually inserting data, however it's going to take some more steps. You will need a PostgreSQL client to do this; any client works. In production, you'll likely want to use the `psql` command. In development, your IDE may have a database client built-in or available as a plugin.
@@ -42,7 +43,19 @@ If you do not want to use the CLI, you can bootstrap the database yourself by ma
 
 > ℹ️ If your database is running in Docker, your container will likely have a `psql` client available within it. The following command should work with the default `docker-compose.yml` file we have provided: `docker exec -it <CONTAINER_NAME> psql -U postgres`
 
-Once you have a client and are connected to your database, here are the steps you'll want to take:
+## Pros
+
+- No external tools are strictly required. All you need is your database and API container(s).
+- Since you're interacting directly with the database, you can create whatever you want just via your database client.
+- You do not necessarily have to expose your database to external traffic.
+
+## Cons
+
+- Will likely take longer to setup.
+- Some knowledge about the internal database structure, PostgreSQL, and SQL and GraphQL syntax may be helpful.
+- An initial set of permissions is not generated for you.
+
+## Steps
 
 1. Create Groups called "Guest", "Member", and "Admin" within the `groups` table.
     ```sql
@@ -151,15 +164,3 @@ If you have "Login with Discord" setup, you can bypass using passwords altogethe
     ```
 5. You can now close your database client. Start the API and then log into it via Discord OAuth at `/auth/discord`. This will likely be easiest through the user interface in your browser. Read the [Authentication](https://github.com/rpitv/glimpse-api/wiki/Authentication#oauth-discord) article for more information.
 6. You can now create the necessary groups, users, permissions, etc. for your use-case via the GraphQL API, so long as you're logged into your account.
-
-## Pros
-
-- No external tools are strictly required. All you need is your database and API container(s).
-- Since you're interacting directly with the database, you can create whatever you want just via your database client.
-- You do not necessarily have to expose your database to external traffic.
-
-## Cons
-
-- Will likely take longer to setup.
-- Some knowledge about the internal database structure, PostgreSQL, and SQL and GraphQL syntax may be helpful.
-- An initial set of permissions is not generated for you.
