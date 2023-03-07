@@ -16,3 +16,5 @@ When we talk about deployment in this article, there's really two major steps we
   - the test suite will be run.
   - the Docker container will be built.
   - the docker container will be pulled and deployed to the production environment.
+
+> ❗ This is not all implemented yet. See issue [#73](https://github.com/rpitv/glimpse-api/issues/73)
