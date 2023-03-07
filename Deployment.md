@@ -53,3 +53,11 @@ The `docker-compose.yml` file provided by this repository is designed for develo
 - `production` - This profile will pull the latest Docker image for the API.
 
 To use these profiles, you must have Docker Compose v1.28.0 or later and provide the profile name via `docker compose --profile <name> up`. For example, `docker compose --profile production up` will run the pulled Docker image. In an actual production environment, you may want to edit the provided `docker-compose.yml` file to not require this `--profile` flag.
+
+Images will only be built/pulled if they are not already available. To rebuild/pull the latest version, you need to explicitly tell Docker Compose to do so:
+
+```shell
+docker compose up --build # Builds local Docker files
+# OR
+docker compose up --pull # Pulls the latest Docker images
+```
