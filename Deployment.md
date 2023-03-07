@@ -29,7 +29,7 @@ The project can be built locally via the `npm run build` command. This will buil
 
 The project's Docker container can be built locally via `docker build .`. Of course, you can tag the built image if you'd like. The built image will not contain any development dependencies or resources, including the CLI. It will only contain the `dist` and `node_modules` folder. The image is currently based on `node:18`, and defaults to run with `NODE_ENV=production` if not explicitly provided at runtime.
 
-# Runtime Dependencies
+# Runtime
 
 This project requires a PostgreSQL, Redis, and RabbitMQ servers at runtime. Their connection URIs are set via environment variables, as outlined in the README. If you use the provided `docker-compose.yml` file, these will be set up for you.
 
