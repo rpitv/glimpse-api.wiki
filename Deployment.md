@@ -57,7 +57,5 @@ To use these profiles, you must have Docker Compose v1.28.0 or later and provide
 Images will only be built/pulled if they are not already available. To rebuild/pull the latest version, you need to explicitly tell Docker Compose to do so:
 
 ```shell
-docker compose up --build # Builds local Docker files
-# OR
-docker compose up --pull # Pulls the latest Docker images
+docker compose up --build --pull=always # Builds local Docker files and pulls the latest Docker images
 ```
