@@ -62,8 +62,10 @@ docker compose up --build --pull=always # Builds local Docker files and pulls th
 
 > ℹ️ The `--detach` (shorthand `-d`) flag will start the Docker containers in the background
 
+> ⚠️ New versions of the API should not be run without [migrating the database](https://github.com/rpitv/glimpse-api/wiki/Database#prisma-migrate). This should be handled automatically within CI/CD.
+
 ## Running with the UI
 
 This project is not particularly designed to run on it's own. Instead, it should be run behind a reverse proxy which is also serving the UI ([rpitv/glimpse-ui](https://github.com/rpitv/glimpse-ui)). Therefore, in production, you do not need to expose any Docker container ports besides your UI container, if set up properly. 
 
-> ⚠️ Your PostgreSQL, Redis, and RabbitMQ ports should never be exposed (except when bootstrapping), as it could become a security risk.
+> ⚠️ Your PostgreSQL, Redis, and RabbitMQ ports should never be exposed, as it could become a security risk.
