@@ -31,9 +31,13 @@ The project's Docker container can be built locally via `docker build .`. Of cou
 
 # Runtime
 
+## Dependencies
+
 This project requires a PostgreSQL, Redis, and RabbitMQ servers at runtime. Their connection URIs are set via environment variables, as outlined in the README. If you use the provided `docker-compose.yml` file, these will be set up for you.
 
 If you want to use the `Stream` module, you also need the `glimpse-video` and `glimpse-video-control` containers running on the same Docker network. The [rpitv/glimpse-video](https://github.com/rpitv/glimpse-video) repository has a `docker-compose.yml` file with this already set up for you. You may combine these Docker Compose files or run them independently.
+
+## Startup
 
 The `docker-compose.yml` file provided by this repository is designed for development environments. Simply running `docker compose up` will only spin up the 3 dependencies: PostgreSQL, Redis, and RabbitMQ. To also spin up the API, you need to use the correct Docker Compose profile.
 
