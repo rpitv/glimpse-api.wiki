@@ -17,4 +17,6 @@ When we talk about deployment in this article, there's really two major steps we
   - the Docker container will be built.
   - the docker container will be pulled and deployed to the production environment.
 
+These workflows are outlined within the [`/.github/workflows`](https://github.com/rpitv/glimpse-api/tree/master/.github/workflows) directory.
+
 > ❗ This is not all implemented yet. See issue [#73](https://github.com/rpitv/glimpse-api/issues/73)
