@@ -22,14 +22,32 @@ A controlled environment for applications to run in, completely separating resou
 #### Docker
 A tool for creating and managing containers and container images.
 
+#### Express.js
+An unopinionated Node.js framework for setting up HTTP servers. Nest.js is built on top of Express.js.
+
+#### Foreign Key
+A connection between two rows in different tables within a database. For example, connecting a `user` column to the `id` column in a `users` table. The database will then require that a row with the corresponding ID exists.
+
+#### Index (Database)
+A lookup-table for finding data within a database much faster, like the index found below.
+
 #### NestJS
 A server-side Node.js framework that runs the core of the Glimpse API.
 
 #### Node.js
 A JavaScript runtime for running JavaScript applications on servers, instead of just for browsers. The entire Glimpse API is written in JavaScript and runs within the Node.js runtime.
 
+#### NPM
+A package manager for Node.js applications. Also allows us to setup scripts within our `package.json`.
+
+#### NPX
+A command-line tool to easily call CLI tools from NPM packages without having to manually download and install the package.
+
 #### PostgreSQL (Postgres)
 The [RDBMS](https://en.wikipedia.org/wiki/Relational_database) used by Glimpse to store data in our database.
+
+#### Primary Key (Database)
+Unique identifier for a row. No two rows in the same table can have the same value in the primary key column. Value also cannot be null.
 
 #### Prisma Client
 A JavaScript [ORM](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping) that lets us easily interact with the database without having to write our own SQL statements.
