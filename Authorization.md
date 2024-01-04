@@ -133,6 +133,7 @@ Rule handlers can also be inline:
 - Read one
 - Read many
 - Create
+- Create invisible
 - Update
 - Delete
 - Count
@@ -180,9 +181,13 @@ If any of the above checks fail, `req.passed` is set to `false` and the rule han
 2. Checks the user has permission to create all of the submitted fields on Productions.
 3. Calls `next` and makes sure `req.passed` is not `false`.
 4. Checks the user has permission to create at least one field on the Production returned by `next`.
-5. Check the user has permission to create all of the submitted fields on the Production returned by `next`. Notably, generated fields are not checked. See [#79](https://github.com/rpitv/glimpse-api/issues/79).
+5. Check the user has permission to create all of the submitted fields on the Production returned by `next`.
 
 If any of the above checks fail, `req.passed` is set to `false` and the rule handler returns `null`. Otherwise, the value returned by `next` is piped through the "Read One" rule handler. If the `defer` option is set, steps 1 and 2 are skipped. You can view the implementation [here](https://github.com/rpitv/glimpse-api/blob/master/src/casl/rule-handlers/create.ts).
+
+## Create Invisible
+
+This rule operates the same as "Create", however when it is complete, it returns `true` instead of the created value. This is useful when you want users to be able to create an object but not be able to read any of the created data (most notable example is contact submissions). Note that when using this, it means that your resolver will return a type of the value you want the permissions to apply to, but the resolver must be annotated as returning a boolean. Despite being advertised as returning a boolean, the rule handler will never return false.
 
 ## Update
 
